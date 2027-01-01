@@ -1,25 +1,34 @@
 export type CuisineTradition =
   | 'South Indian'
   | 'North Indian'
-  | 'West Indian'
-  | 'East Indian';
+  | 'East Indian'
+  | 'West Indian';
 
 export type CulinaryRegion =
+  | 'Odisha'
+  | 'Andhra Pradesh'
+  | 'Telangana'
   | 'Tamil Nadu'
   | 'Kerala'
   | 'Karnataka'
-  | 'Andhra & Telangana'
+  | 'West Bengal'
+  | 'Bihar & Jharkhand'
+  | 'Assam & Northeast'
   | 'Punjab & Haryana'
-  | 'Rajasthan & Gujarat'
-  | 'Maharashtra & Goa'
-  | 'Bengal & East'
-  | 'Uttar Pradesh & Awadh'
-  | 'Kashmir & Himachal';
+  | 'Uttar Pradesh'
+  | 'Kashmir & Himachal'
+  | 'Madhya Pradesh'
+  | 'Rajasthan'
+  | 'Gujarat'
+  | 'Maharashtra'
+  | 'Goa';
 
 export type RegionFocus =
   | 'All Regions'
   | 'South India'
   | 'North India'
+  | 'East India'
+  | 'West India'
   | CulinaryRegion;
 
 export type DietaryStyle =
@@ -130,9 +139,9 @@ export const DAYS: { key: DayKey; label: string; short: string }[] = [
 ];
 
 export const MEAL_TYPES: { key: MealType; label: string; hint: string }[] = [
-  { key: 'breakfast', label: 'Breakfast', hint: 'Morning tiffin & parathas' },
-  { key: 'lunch', label: 'Lunch', hint: 'Curries, dals & rice plates' },
-  { key: 'dinner', label: 'Dinner', hint: 'Evening curries & flatbreads' },
+  { key: 'breakfast', label: 'Breakfast', hint: 'Tiffin, pithas & parathas' },
+  { key: 'lunch', label: 'Lunch', hint: 'Dalma, pulusu, curries & rice' },
+  { key: 'dinner', label: 'Dinner', hint: 'Evening curries, rotti & breads' },
 ];
 
 export const AISLE_ORDER: GroceryAisle[] = [
@@ -145,18 +154,34 @@ export const AISLE_ORDER: GroceryAisle[] = [
 
 export const REGION_OPTIONS: RegionFocus[] = [
   'All Regions',
-  'South India',
-  'North India',
+  'Odisha',
+  'Andhra Pradesh',
+  'Telangana',
   'Tamil Nadu',
   'Kerala',
   'Karnataka',
-  'Andhra & Telangana',
+  'West Bengal',
+  'Bihar & Jharkhand',
+  'Assam & Northeast',
   'Punjab & Haryana',
-  'Rajasthan & Gujarat',
-  'Maharashtra & Goa',
-  'Bengal & East',
-  'Uttar Pradesh & Awadh',
+  'Uttar Pradesh',
   'Kashmir & Himachal',
+  'Madhya Pradesh',
+  'Rajasthan',
+  'Gujarat',
+  'Maharashtra',
+  'Goa',
+  'South India',
+  'North India',
+  'East India',
+  'West India',
+];
+
+export const FEATURED_STATES: CulinaryRegion[] = [
+  'Odisha',
+  'Andhra Pradesh',
+  'Telangana',
+  'Tamil Nadu',
 ];
 
 export const DIETARY_OPTIONS: DietaryStyle[] = [

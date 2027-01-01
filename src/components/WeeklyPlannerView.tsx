@@ -88,7 +88,7 @@ export const WeeklyPlannerView: React.FC<WeeklyPlannerViewProps> = ({
             Weekly Indian meals, South & North traditions.
           </h1>
           <p className="text-[15px] text-[#48544E] leading-relaxed mt-4 max-w-[46ch]">
-            Plan seven days of breakfasts, lunches, dinners, and rich regional curries—from Mysore dosa and Kerala avial to dal makhani, chole, and paneer butter masala—with scaled grocery lists and soaking reminders.
+            Plan seven days of breakfasts, lunches, dinners, and regional curries across all Indian states—featuring Odisha, Andhra Pradesh, Telangana, Tamil Nadu, and North India—with scaled grocery lists and soaking reminders.
           </p>
 
           <div className="flex flex-wrap items-center gap-4 mt-7">

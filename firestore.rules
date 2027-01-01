@@ -37,16 +37,30 @@ service cloud.firestore {
         'All Regions',
         'South India',
         'North India',
+        'East India',
+        'West India',
+        'Odisha',
+        'Andhra Pradesh',
+        'Telangana',
         'Tamil Nadu',
         'Kerala',
         'Karnataka',
-        'Andhra & Telangana',
+        'West Bengal',
+        'Bihar & Jharkhand',
+        'Assam & Northeast',
         'Punjab & Haryana',
+        'Uttar Pradesh',
+        'Kashmir & Himachal',
+        'Madhya Pradesh',
+        'Rajasthan',
+        'Gujarat',
+        'Maharashtra',
+        'Goa',
+        'Andhra & Telangana',
         'Rajasthan & Gujarat',
         'Maharashtra & Goa',
         'Bengal & East',
-        'Uttar Pradesh & Awadh',
-        'Kashmir & Himachal'
+        'Uttar Pradesh & Awadh'
       ];
     }
 

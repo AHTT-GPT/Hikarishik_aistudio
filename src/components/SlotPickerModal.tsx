@@ -25,7 +25,7 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
 }) => {
   const [search, setSearch] = useState('');
   const [matchMealOnly, setMatchMealOnly] = useState(true);
-  const [tradition, setTradition] = useState<'All' | 'South Indian' | 'North Indian'>('All');
+  const [tradition, setTradition] = useState<'All' | 'South Indian' | 'East Indian' | 'North Indian' | 'West Indian'>('All');
 
   const filtered = useMemo(() => {
     if (!target) return [];
@@ -86,18 +86,18 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
               autoFocus
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search South & North Indian dishes or curries..."
+              placeholder="Search Odisha, Andhra, Telangana, Tamil Nadu, North dishes..."
               className="w-full pl-9 pr-3 py-1.5 text-sm bg-[#FAFBF9] border border-[#CFD6CE] rounded-lg text-[#18221D]"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 p-0.5 bg-[#F2F4F1] rounded-md">
-              {(['All', 'South Indian', 'North Indian'] as const).map((tab) => (
+            <div className="flex items-center gap-1 p-0.5 bg-[#F2F4F1] rounded-md overflow-x-auto">
+              {(['All', 'South Indian', 'East Indian', 'North Indian', 'West Indian'] as const).map((tab) => (
                 <button
                   key={tab}
                   type="button"
                   onClick={() => setTradition(tab)}
-                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors cursor-pointer ${
+                  className={`px-2.5 py-1 text-xs font-medium rounded transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     tradition === tab
                       ? 'bg-white text-[#18221D] shadow-sm'
                       : 'text-[#48544E] hover:text-[#18221D]'

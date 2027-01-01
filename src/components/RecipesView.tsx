@@ -3,6 +3,7 @@ import { Bookmark, Search } from 'lucide-react';
 import {
   CuisineTradition,
   CulinaryRegion,
+  FEATURED_STATES,
   MealType,
   Recipe,
 } from '../types/mealPlan';
@@ -18,9 +19,9 @@ interface RecipesViewProps {
 const TRADITION_TABS: ('All' | CuisineTradition)[] = [
   'All',
   'South Indian',
+  'East Indian',
   'North Indian',
   'West Indian',
-  'East Indian',
 ];
 
 type MealOrCurryFilter = 'all' | MealType | 'curries';
@@ -75,7 +76,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
       if (savedOnly && !favoriteRecipeIds.has(r.id)) return false;
       if (q) {
         const hay = `${r.title} ${r.nativeName} ${r.tradition} ${r.region} ${r.summary} ${
-          r.isCurry ? 'curry gravy masala dal' : ''
+          r.isCurry ? 'curry gravy masala dal pulusu' : ''
         } ${r.ingredients.map((i) => i.name).join(' ')}`.toLowerCase();
         return hay.includes(q);
       }
@@ -88,6 +89,11 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
     setRegionFilter('All');
   };
 
+  const handleFeaturedState = (state: CulinaryRegion) => {
+    setTraditionFilter('All');
+    setRegionFilter((prev) => (prev === state ? 'All' : state));
+  };
+
   return (
     <div className="space-y-7 pt-2">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#E2E6E0] pb-6">
@@ -95,8 +101,8 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
           <h1 className="font-display text-3xl sm:text-4xl font-semibold text-[#18221D]">
             All-India recipe collection
           </h1>
-          <p className="text-sm text-[#48544E] mt-2 max-w-[64ch]">
-            {recipes.length} authentic recipes spanning South and North India—covering breakfasts, lunches, dinners, dals, and classic regional curries with scalable ingredients and cooking timers.
+          <p className="text-sm text-[#48544E] mt-2 max-w-[66ch]">
+            {recipes.length} authentic Indian dishes across {new Set(recipes.map((r) => r.region)).size} states & regions—spotlighted collections from Odisha, Andhra Pradesh, Telangana, and Tamil Nadu alongside North, West, and East India.
           </p>
         </div>
 
@@ -106,7 +112,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search dishes, curries, ingredients..."
+            placeholder="Search states, dishes, curries..."
             aria-label="Search recipes"
             className="w-full pl-9 pr-3 py-2 text-sm bg-white border border-[#CFD6CE] rounded-lg text-[#18221D] placeholder:text-[#7A847E] focus:border-[#14533C]"
           />
@@ -115,6 +121,29 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
 
       {/* Filter toolbar */}
       <div className="space-y-3">
+        {/* Quick featured state buttons */}
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="text-xs text-[#68736C] mr-1">Featured states:</span>
+          {FEATURED_STATES.map((state) => {
+            const count = recipes.filter((r) => r.region === state).length;
+            const active = regionFilter === state;
+            return (
+              <button
+                key={state}
+                type="button"
+                onClick={() => handleFeaturedState(state)}
+                className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                  active
+                    ? 'bg-[#14533C] text-white border-[#14533C]'
+                    : 'bg-white text-[#18221D] border-[#CFD6CE] hover:border-[#14533C]'
+                }`}
+              >
+                {state} <span className="tabular-nums opacity-75">({count})</span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div className="flex items-center gap-1 p-1 bg-[#F2F4F1] rounded-lg overflow-x-auto">
             {TRADITION_TABS.map((tab) => (
@@ -142,7 +171,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
               }
               className="px-3 py-2 text-xs font-medium bg-white border border-[#CFD6CE] rounded-lg text-[#18221D] cursor-pointer"
             >
-              <option value="All">All states</option>
+              <option value="All">All states ({regionOptions.length})</option>
               {regionOptions.map((reg) => (
                 <option key={reg} value={reg}>
                   {reg}
@@ -228,7 +257,7 @@ export const RecipesView: React.FC<RecipesViewProps> = ({
                 <div className="p-5 flex-1 flex flex-col justify-between gap-4">
                   <div>
                     <div className="text-xs text-[#68736C] tabular-nums">
-                      {recipe.tradition}
+                      {recipe.region}
                       <span className="mx-1.5" aria-hidden="true">·</span>
                       {recipe.prepMinutes + recipe.cookMinutes} min
                       <span className="mx-1.5" aria-hidden="true">·</span>
