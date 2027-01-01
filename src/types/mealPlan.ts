@@ -50,7 +50,7 @@ export type GroceryAisle =
   | 'Coconut, Dairy & Fats'
   | 'Pantry & Accompaniments';
 
-export type AppView = 'planner' | 'recipes' | 'grocery' | 'favorites';
+export type AppView = 'home' | 'planner' | 'recipes' | 'grocery' | 'favorites';
 
 export interface Ingredient {
   name: string;
@@ -126,6 +126,39 @@ export interface ConsolidatedGroceryItem {
   aisle: GroceryAisle;
   recipes: string[];
   prepNotes: string[];
+}
+
+export type HealthLevel = 'Excellent' | 'Balanced' | 'Indulgent';
+
+export interface RecipeNutrition {
+  calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
+  fiber: number;
+  sodiumMg: number;
+  ironDvPercent: number;
+  calciumDvPercent: number;
+  healthScore: number;
+  healthLevel: HealthLevel;
+  healthSummary: string;
+  highlights: string[];
+}
+
+export interface RecipeComment {
+  id: string;
+  recipeId: string;
+  authorId: string;
+  authorName: string;
+  text: string;
+  rating: number;
+  createdAtMs: number;
+}
+
+export interface RecipeStats {
+  recipeId: string;
+  likeCount: number;
+  commentCount: number;
 }
 
 export const DAYS: { key: DayKey; label: string; short: string }[] = [

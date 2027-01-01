@@ -299,5 +299,144 @@ service cloud.firestore {
 
       allow delete: if false;
     }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidLikedRecipe(data, userId, recipeId) {
+      return data.recipeId is string
+        && data.recipeId == recipeId
+        && data.recipeId.size() >= 1
+        && data.recipeId.size() <= 128
+        && data.recipeId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidRecipeStats(data, recipeId) {
+      return data.recipeId is string
+        && data.recipeId == recipeId
+        && data.recipeId.size() >= 1
+        && data.recipeId.size() <= 128
+        && data.recipeId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.likeCount is int
+        && data.likeCount >= 0
+        && data.likeCount <= 1000000
+        && data.commentCount is int
+        && data.commentCount >= 0
+        && data.commentCount <= 1000000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidRecipeComment(data, recipeId, commentId) {
+      return data.id is string
+        && data.id == commentId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.recipeId is string
+        && data.recipeId == recipeId
+        && data.recipeId.size() >= 1
+        && data.recipeId.size() <= 128
+        && data.recipeId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.authorId is string
+        && data.authorId == request.auth.uid
+        && data.authorId.size() >= 1
+        && data.authorId.size() <= 128
+        && data.authorId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.authorName is string
+        && data.authorName.size() >= 1
+        && data.authorName.size() <= 60
+        && data.text is string
+        && data.text.size() >= 1
+        && data.text.size() <= 600
+        && data.rating is int
+        && data.rating >= 1
+        && data.rating <= 5
+        && data.createdAt is timestamp;
+    }
+
+    function userLikedDocPath(userId, recipeId) {
+      return /databases/$(database)/documents/users/$(userId)/likedRecipes/$(recipeId);
+    }
+
+    function isValidLikeDeltaOnUpdate(recipeId) {
+      let likeDelta = incoming().likeCount - existing().likeCount;
+      let commentDelta = incoming().commentCount - existing().commentCount;
+      return (likeDelta == 0 || (likeDelta == 1 && !exists(userLikedDocPath(request.auth.uid, recipeId)) && existsAfter(userLikedDocPath(request.auth.uid, recipeId))) || (likeDelta == -1 && exists(userLikedDocPath(request.auth.uid, recipeId)) && !existsAfter(userLikedDocPath(request.auth.uid, recipeId))))
+        && (commentDelta >= -1 && commentDelta <= 1);
+    }
+
+    match /users/{userId}/likedRecipes/{recipeId} {
+      allow get: if isValidId(userId) && isValidId(recipeId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(recipeId)
+        && incoming().keys().hasAll(['recipeId', 'ownerId', 'createdAt'])
+        && incoming().keys().hasOnly(['recipeId', 'ownerId', 'createdAt'])
+        && isValidLikedRecipe(incoming(), userId, recipeId)
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(recipeId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /recipeStats/{recipeId} {
+      allow get: if isValidId(recipeId);
+      allow list: if request.query.limit <= 200;
+
+      allow create: if isVerifiedUser()
+        && isValidId(recipeId)
+        && incoming().keys().hasAll(['recipeId', 'likeCount', 'commentCount', 'updatedAt'])
+        && incoming().keys().hasOnly(['recipeId', 'likeCount', 'commentCount', 'updatedAt'])
+        && isValidRecipeStats(incoming(), recipeId)
+        && incoming().likeCount <= 1
+        && incoming().commentCount <= 1
+        && (incoming().likeCount == 0 || existsAfter(userLikedDocPath(request.auth.uid, recipeId)))
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(recipeId)
+        && incoming().keys().hasAll(['recipeId', 'likeCount', 'commentCount', 'updatedAt'])
+        && incoming().keys().hasOnly(['recipeId', 'likeCount', 'commentCount', 'updatedAt'])
+        && isValidRecipeStats(incoming(), recipeId)
+        && incoming().recipeId == existing().recipeId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['likeCount', 'commentCount', 'updatedAt'])
+        && isValidLikeDeltaOnUpdate(recipeId);
+
+      allow delete: if false;
+    }
+
+    match /recipes/{recipeId}/comments/{commentId} {
+      allow get: if isValidId(recipeId) && isValidId(commentId);
+      allow list: if isValidId(recipeId) && request.query.limit <= 100;
+
+      allow create: if isVerifiedUser()
+        && isValidId(recipeId)
+        && isValidId(commentId)
+        && incoming().keys().hasAll(['id', 'recipeId', 'authorId', 'authorName', 'text', 'rating', 'createdAt'])
+        && incoming().keys().hasOnly(['id', 'recipeId', 'authorId', 'authorName', 'text', 'rating', 'createdAt'])
+        && isValidRecipeComment(incoming(), recipeId, commentId)
+        && incoming().createdAt == request.time;
+
+      allow update: if false;
+
+      allow delete: if isVerifiedUser()
+        && isValidId(recipeId)
+        && isValidId(commentId)
+        && existing().authorId == request.auth.uid;
+    }
   }
 }

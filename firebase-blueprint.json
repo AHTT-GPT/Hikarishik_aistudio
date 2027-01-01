@@ -221,6 +221,128 @@
         "activePlanId",
         "updatedAt"
       ]
+    },
+    "LikedRecipe": {
+      "title": "LikedRecipe",
+      "description": "Per-user marker indicating a dish has been liked.",
+      "type": "object",
+      "properties": {
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog recipe identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user who liked the recipe."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when liked."
+        }
+      },
+      "required": [
+        "recipeId",
+        "ownerId",
+        "createdAt"
+      ]
+    },
+    "RecipeStats": {
+      "title": "RecipeStats",
+      "description": "Public non-PII aggregate like and comment counts per recipe.",
+      "type": "object",
+      "properties": {
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog recipe identifier."
+        },
+        "likeCount": {
+          "type": "integer",
+          "description": "Aggregate number of likes (>= 0)."
+        },
+        "commentCount": {
+          "type": "integer",
+          "description": "Aggregate number of comments (>= 0)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest counter update."
+        }
+      },
+      "required": [
+        "recipeId",
+        "likeCount",
+        "commentCount",
+        "updatedAt"
+      ]
+    },
+    "RecipeComment": {
+      "title": "RecipeComment",
+      "description": "Public non-PII cooking comment and rating posted on a recipe.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Unique comment document ID."
+        },
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog recipe identifier."
+        },
+        "authorId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the comment author."
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Public display name for the comment author (no email)."
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600,
+          "description": "Comment body text."
+        },
+        "rating": {
+          "type": "integer",
+          "description": "Dish rating between 1 and 5."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when posted."
+        }
+      },
+      "required": [
+        "id",
+        "recipeId",
+        "authorId",
+        "authorName",
+        "text",
+        "rating",
+        "createdAt"
+      ]
     }
   },
   "firestore": {
@@ -242,11 +364,29 @@
       },
       "description": "Bookmarked traditional South Indian recipes for quick reuse."
     },
+    "/users/{userId}/likedRecipes/{recipeId}": {
+      "schema": {
+        "$ref": "#/entities/LikedRecipe"
+      },
+      "description": "Per-user recipe likes used for instant sync and atomic stat updates."
+    },
     "/users/{userId}/preferences/{prefId}": {
       "schema": {
         "$ref": "#/entities/UserPreferences"
       },
       "description": "Non-PII household serving preferences scoped to the signed-in user."
+    },
+    "/recipeStats/{recipeId}": {
+      "schema": {
+        "$ref": "#/entities/RecipeStats"
+      },
+      "description": "Public aggregate like and comment counts per recipe."
+    },
+    "/recipes/{recipeId}/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/RecipeComment"
+      },
+      "description": "Public cooking notes, reviews, and ratings posted on each recipe."
     }
   }
 }

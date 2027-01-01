@@ -24,6 +24,7 @@ interface FavoritesViewProps {
   onOpenSaveModal: () => void;
   onOpenRecipe: (recipeId: string) => void;
   onToggleFavoriteRecipe: (recipeId: string) => void;
+  onSharePlanWhatsApp: (plan: WeeklyPlan) => void;
 }
 
 export const FavoritesView: React.FC<FavoritesViewProps> = ({
@@ -41,6 +42,7 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
   onOpenSaveModal,
   onOpenRecipe,
   onToggleFavoriteRecipe,
+  onSharePlanWhatsApp,
 }) => {
   const [filterFavoritesOnly, setFilterFavoritesOnly] = useState(false);
 
@@ -217,7 +219,7 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
                     )}
                   </div>
 
-                  <div className="flex items-center justify-between pt-3 border-t border-[#F0F2EE]">
+                  <div className="flex items-center justify-between pt-3 border-t border-[#F0F2EE] gap-2">
                     <button
                       type="button"
                       onClick={() => onLoadPlan(plan)}
@@ -226,15 +228,25 @@ export const FavoritesView: React.FC<FavoritesViewProps> = ({
                       <FolderOpen className="w-3.5 h-3.5" />
                       {isCurrent ? 'Open planner' : 'Load into planner'}
                     </button>
-                    <button
-                      type="button"
-                      onClick={() => onDeletePlan(plan)}
-                      aria-label={`Delete ${plan.name}`}
-                      className="inline-flex items-center gap-1 text-xs text-[#68736C] hover:text-[#991B1B] cursor-pointer"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                      Delete
-                    </button>
+                    <div className="flex items-center gap-3 shrink-0">
+                      <button
+                        type="button"
+                        onClick={() => onSharePlanWhatsApp(plan)}
+                        aria-label={`Share ${plan.name} on WhatsApp`}
+                        className="inline-flex items-center gap-1 text-xs font-medium text-[#15803D] hover:text-[#166534] cursor-pointer"
+                      >
+                        WhatsApp
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => onDeletePlan(plan)}
+                        aria-label={`Delete ${plan.name}`}
+                        className="inline-flex items-center gap-1 text-xs text-[#68736C] hover:text-[#991B1B] cursor-pointer"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        Delete
+                      </button>
+                    </div>
                   </div>
                 </article>
               );

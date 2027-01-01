@@ -24,6 +24,7 @@ interface GroceryListViewProps {
   onAddCustomItem: (label: string) => void;
   onRemoveCustomItem: (index: number) => void;
   onResetChecked: () => void;
+  onSharePlanWhatsApp: () => void;
 }
 
 export const GroceryListView: React.FC<GroceryListViewProps> = ({
@@ -35,6 +36,7 @@ export const GroceryListView: React.FC<GroceryListViewProps> = ({
   onAddCustomItem,
   onRemoveCustomItem,
   onResetChecked,
+  onSharePlanWhatsApp,
 }) => {
   const [newItemText, setNewItemText] = useState('');
   const [copied, setCopied] = useState(false);
@@ -119,6 +121,16 @@ export const GroceryListView: React.FC<GroceryListViewProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 no-print">
+          <button
+            type="button"
+            onClick={onSharePlanWhatsApp}
+            className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-medium bg-[#15803D] text-white rounded-lg hover:bg-[#166534] transition-colors cursor-pointer"
+          >
+            <svg viewBox="0 0 24 24" className="w-4 h-4 fill-current shrink-0" aria-hidden="true">
+              <path d="M12.04 2a9.9 9.9 0 0 0-8.49 15l-1.2 4.38 4.5-1.18a9.9 9.9 0 1 0 5.19-18.2Zm5.8 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11a16.8 16.8 0 0 1-1.66-.61c-2.92-1.26-4.82-4.2-4.96-4.39-.15-.19-1.18-1.57-1.18-3 0-1.42.75-2.12 1.01-2.41.27-.29.58-.36.77-.36h.56c.18 0 .42-.07.65.5.24.58.82 2 .89 2.15.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.17-.31.38-.44.51-.15.14-.3.3-.13.59.17.29.75 1.24 1.62 2.01 1.11.99 2.05 1.3 2.34 1.44.29.15.46.12.63-.07.17-.19.72-.84.91-1.13.19-.29.39-.24.65-.14.27.1 1.7.8 1.99.95.29.14.48.22.55.34.08.12.08.69-.16 1.37Z" />
+            </svg>
+            Share WhatsApp
+          </button>
           <button
             type="button"
             onClick={handleCopy}

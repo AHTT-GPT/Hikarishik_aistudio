@@ -8,12 +8,14 @@ import {
 import { ErrorBoundary } from './components/ErrorBoundary';
 import { FavoritesView } from './components/FavoritesView';
 import { GroceryListView } from './components/GroceryListView';
+import { HomeView } from './components/HomeView';
 import { RecipeDetailDrawer } from './components/RecipeDetailDrawer';
 import { RecipesView } from './components/RecipesView';
 import { SavePlanModal } from './components/SavePlanModal';
 import { SlotPickerModal } from './components/SlotPickerModal';
 import { TopBar } from './components/TopBar';
 import { WeeklyPlannerView } from './components/WeeklyPlannerView';
+import { WhatsAppPlanModal } from './components/WhatsAppPlanModal';
 import {
   RECIPES,
   RECIPE_MAP,
@@ -25,6 +27,13 @@ import {
   googleProvider,
   testFirestoreConnection,
 } from './lib/firebase';
+import {
+  fetchAllRecipeStats,
+  fetchUserLikedRecipeIds,
+  loadLocalLikedRecipes,
+  saveLocalLikedRecipes,
+  toggleCloudRecipeLike,
+} from './lib/communityService';
 import {
   buildPrepSchedule,
   consolidateGroceryList,
@@ -48,11 +57,13 @@ import {
 import {
   AISLE_ORDER,
   AppView,
+  CulinaryRegion,
   DAYS,
   DayKey,
   DietaryStyle,
   MealType,
   PlanTemplate,
+  RecipeStats,
   RegionFocus,
   WeeklyPlan,
   getSlotKey,
@@ -68,7 +79,8 @@ function shuffleByMealType(meal: MealType): string[] {
 }
 
 function AppContent() {
-  const [activeView, setActiveView] = useState<AppView>('planner');
+  const [activeView, setActiveView] = useState<AppView>('home');
+  const [pendingStateFilter, setPendingStateFilter] = useState<'All' | CulinaryRegion>('All');
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [syncBusy, setSyncBusy] = useState(false);
@@ -87,6 +99,11 @@ function AppContent() {
     loadLocalFavoriteRecipes()
   );
 
+  const [likedRecipeIds, setLikedRecipeIds] = useState<string[]>(() =>
+    loadLocalLikedRecipes()
+  );
+  const [recipeStats, setRecipeStats] = useState<Record<string, RecipeStats>>({});
+
   const [checkedItems, setCheckedItems] = useState<string[]>(
     () => loadLocalGroceryState(activePlan.id).checkedItems
   );
@@ -94,7 +111,12 @@ function AppContent() {
     () => loadLocalGroceryState(activePlan.id).customItems
   );
 
-  const [openRecipeId, setOpenRecipeId] = useState<string | null>(null);
+  const [openRecipeId, setOpenRecipeId] = useState<string | null>(() => {
+    if (typeof window === 'undefined') return null;
+    const param = new URLSearchParams(window.location.search).get('recipe');
+    return param && RECIPE_MAP.has(param) ? param : null;
+  });
+  const [whatsappSharePlan, setWhatsappSharePlan] = useState<WeeklyPlan | null>(null);
   const [slotPickerTarget, setSlotPickerTarget] = useState<{
     day: DayKey;
     meal: MealType;
@@ -112,9 +134,10 @@ function AppContent() {
     }, 3000);
   };
 
-  // Validate Firestore connectivity on boot
+  // Validate Firestore connectivity & fetch public aggregate recipe stats once on boot
   useEffect(() => {
     void testFirestoreConnection();
+    void fetchAllRecipeStats().then((stats) => setRecipeStats(stats));
   }, []);
 
   // Auth readiness listener
@@ -134,9 +157,10 @@ function AppContent() {
     const loadCloudData = async () => {
       setSyncBusy(true);
       try {
-        const [cloudPlans, cloudFavs] = await Promise.all([
+        const [cloudPlans, cloudFavs, cloudLikes] = await Promise.all([
           fetchUserMealPlans(user.uid),
           fetchFavoriteRecipeIds(user.uid),
+          fetchUserLikedRecipeIds(user.uid),
         ]);
         if (cancelled) return;
 
@@ -151,6 +175,10 @@ function AppContent() {
         }
         if (cloudFavs.length > 0) {
           setFavoriteRecipeIds(cloudFavs);
+        }
+        if (cloudLikes.length > 0) {
+          setLikedRecipeIds(cloudLikes);
+          saveLocalLikedRecipes(cloudLikes);
         }
       } catch {
         if (!cancelled) {
@@ -199,6 +227,11 @@ function AppContent() {
     [favoriteRecipeIds]
   );
 
+  const likedRecipeSet = useMemo(
+    () => new Set(likedRecipeIds),
+    [likedRecipeIds]
+  );
+
   const favoriteRecipes = useMemo(
     () => RECIPES.filter((r) => favoriteRecipeSet.has(r.id)),
     [favoriteRecipeSet]
@@ -224,6 +257,20 @@ function AppContent() {
     [savedPlans]
   );
 
+  const plannedMealCount = useMemo(
+    () =>
+      DAYS.reduce(
+        (sum, day) =>
+          sum +
+          (['breakfast', 'lunch', 'dinner'] as MealType[]).filter((meal) => {
+            const id = activePlan.slots[getSlotKey(day.key, meal)];
+            return Boolean(id && RECIPE_MAP.has(id));
+          }).length,
+        0
+      ),
+    [activePlan.slots]
+  );
+
   const handleSignIn = async () => {
     setSyncBusy(true);
     try {
@@ -246,6 +293,7 @@ function AppContent() {
     setCheckedItems(localGrocery.checkedItems);
     setCustomItems(localGrocery.customItems);
     setFavoriteRecipeIds(loadLocalFavoriteRecipes());
+    setLikedRecipeIds(loadLocalLikedRecipes());
     showToast('Signed out.');
   };
 
@@ -468,6 +516,57 @@ function AppContent() {
     showToast(nextFav ? 'Recipe saved to Favorites.' : 'Recipe removed from Favorites.');
   };
 
+  const handleToggleLikeRecipe = async (recipeId: string) => {
+    const currentlyLiked = likedRecipeSet.has(recipeId);
+    const shouldLike = !currentlyLiked;
+
+    const nextIds = shouldLike
+      ? [recipeId, ...likedRecipeIds.filter((id) => id !== recipeId)]
+      : likedRecipeIds.filter((id) => id !== recipeId);
+    setLikedRecipeIds(nextIds);
+    saveLocalLikedRecipes(nextIds);
+
+    // Optimistically update visible like count
+    setRecipeStats((prev) => {
+      const existing = prev[recipeId] ?? { recipeId, likeCount: 0, commentCount: 0 };
+      return {
+        ...prev,
+        [recipeId]: {
+          ...existing,
+          likeCount: Math.max(0, existing.likeCount + (shouldLike ? 1 : -1)),
+        },
+      };
+    });
+
+    if (user) {
+      try {
+        const syncedCount = await toggleCloudRecipeLike(user.uid, recipeId, shouldLike);
+        setRecipeStats((prev) => {
+          const existing = prev[recipeId] ?? { recipeId, likeCount: 0, commentCount: 0 };
+          return {
+            ...prev,
+            [recipeId]: { ...existing, likeCount: syncedCount },
+          };
+        });
+      } catch {
+        showToast('Could not sync like right now.');
+      }
+    }
+  };
+
+  const handleCommentCountChange = (recipeId: string, delta: number) => {
+    setRecipeStats((prev) => {
+      const existing = prev[recipeId] ?? { recipeId, likeCount: 0, commentCount: 0 };
+      return {
+        ...prev,
+        [recipeId]: {
+          ...existing,
+          commentCount: Math.max(0, existing.commentCount + delta),
+        },
+      };
+    });
+  };
+
   const handleToggleGroceryChecked = (itemKey: string) => {
     const next = checkedItems.includes(itemKey)
       ? checkedItems.filter((k) => k !== itemKey)
@@ -510,7 +609,25 @@ function AppContent() {
         favoritesCount={favoritesCount}
       />
 
-      <main className="flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <main className="flex-1 w-full max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24 md:py-10">
+        {activeView === 'home' && (
+          <HomeView
+            recipes={RECIPES}
+            favoritesCount={favoritesCount}
+            plannedMealCount={plannedMealCount}
+            onNavigate={(view) => {
+              setActiveView(view);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onExploreState={(state) => {
+              setPendingStateFilter(state);
+              setActiveView('recipes');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            onOpenWhatsAppShare={() => setWhatsappSharePlan(activePlan)}
+          />
+        )}
+
         {activeView === 'planner' && (
           <WeeklyPlannerView
             activePlan={activePlan}
@@ -533,6 +650,7 @@ function AppContent() {
             onClearWeek={handleClearWeek}
             onGoToGrocery={() => setActiveView('grocery')}
             onOpenSaveModal={() => setSaveModalOpen(true)}
+            onSharePlanWhatsApp={() => setWhatsappSharePlan(activePlan)}
           />
         )}
 
@@ -540,8 +658,13 @@ function AppContent() {
           <RecipesView
             recipes={RECIPES}
             favoriteRecipeIds={favoriteRecipeSet}
+            likedRecipeIds={likedRecipeSet}
+            recipeStats={recipeStats}
+            initialRegionFilter={pendingStateFilter}
+            onConsumeInitialRegion={() => setPendingStateFilter('All')}
             onOpenRecipe={setOpenRecipeId}
             onToggleFavoriteRecipe={(id) => void handleToggleFavoriteRecipe(id)}
+            onToggleLikeRecipe={(id) => void handleToggleLikeRecipe(id)}
           />
         )}
 
@@ -555,6 +678,7 @@ function AppContent() {
             onAddCustomItem={handleAddCustomGroceryItem}
             onRemoveCustomItem={handleRemoveCustomGroceryItem}
             onResetChecked={handleResetGroceryChecked}
+            onSharePlanWhatsApp={() => setWhatsappSharePlan(activePlan)}
           />
         )}
 
@@ -574,14 +698,15 @@ function AppContent() {
             onOpenSaveModal={() => setSaveModalOpen(true)}
             onOpenRecipe={setOpenRecipeId}
             onToggleFavoriteRecipe={(id) => void handleToggleFavoriteRecipe(id)}
+            onSharePlanWhatsApp={(plan) => setWhatsappSharePlan(plan)}
           />
         )}
       </main>
 
-      <footer className="border-t border-[#E2E6E0] py-6 mt-12 no-print">
+      <footer className="border-t border-[#E2E6E0] py-6 pb-24 md:pb-6 mt-12 no-print">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#68736C]">
-          <span>Millennials — Traditional South & North Indian weekly meal planning</span>
-          <span>South India · North India · West & East India</span>
+          <span>Millennials — Traditional Indian weekly meal planning</span>
+          <span>Odisha · Andhra · Telangana · Tamil Nadu · All India</span>
         </div>
       </footer>
 
@@ -589,9 +714,23 @@ function AppContent() {
         recipe={activeDrawerRecipe}
         defaultServings={activePlan.servings}
         isFavorite={activeDrawerRecipe ? favoriteRecipeSet.has(activeDrawerRecipe.id) : false}
+        isLiked={activeDrawerRecipe ? likedRecipeSet.has(activeDrawerRecipe.id) : false}
+        likeCount={
+          activeDrawerRecipe
+            ? recipeStats[activeDrawerRecipe.id]?.likeCount ??
+              (likedRecipeSet.has(activeDrawerRecipe.id) ? 1 : 0)
+            : 0
+        }
+        isSignedIn={Boolean(user)}
+        currentUserId={user?.uid ?? null}
+        currentUserName={user?.displayName ?? null}
         onClose={() => setOpenRecipeId(null)}
         onToggleFavorite={(id) => void handleToggleFavoriteRecipe(id)}
+        onToggleLike={(id) => void handleToggleLikeRecipe(id)}
         onAssignToPlan={handleAssignSlot}
+        onSignIn={() => void handleSignIn()}
+        onCommentCountChange={handleCommentCountChange}
+        onNotify={showToast}
       />
 
       <SlotPickerModal
@@ -615,11 +754,18 @@ function AppContent() {
         onSave={(payload) => void handleSavePlan(payload)}
       />
 
+      <WhatsAppPlanModal
+        plan={whatsappSharePlan}
+        recipeMap={RECIPE_MAP}
+        onClose={() => setWhatsappSharePlan(null)}
+        onNotify={showToast}
+      />
+
       {toast && (
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-lg bg-[#18221D] text-white text-sm shadow-lg no-print"
+          className="fixed bottom-20 md:bottom-5 left-1/2 -translate-x-1/2 z-50 max-w-[92vw] px-4 py-2.5 rounded-lg bg-[#18221D] text-white text-sm text-center shadow-lg no-print"
         >
           {toast}
         </div>

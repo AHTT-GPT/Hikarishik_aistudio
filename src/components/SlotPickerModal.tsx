@@ -51,17 +51,18 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#18221D]/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#18221D]/45 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label={`Choose dish for ${dayLabel} ${mealLabel}`}
       onClick={onClose}
     >
       <div
-        className="w-full max-w-xl max-h-[82vh] flex flex-col rounded-xl bg-[#FAFBF9] border border-[#E2E6E0] shadow-2xl overflow-hidden"
+        className="w-full max-w-xl max-h-[88dvh] flex flex-col rounded-t-2xl sm:rounded-xl bg-[#FAFBF9] border border-[#E2E6E0] shadow-2xl overflow-hidden pb-safe"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E6E0]">
+        <div className="sm:hidden w-10 h-1 rounded-full bg-[#CFD6CE] mx-auto mt-2.5 shrink-0" />
+        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-[#E2E6E0]">
           <div>
             <h2 className="font-display text-xl font-semibold text-[#18221D]">
               Choose dish for {dayLabel}
@@ -83,15 +84,14 @@ export const SlotPickerModal: React.FC<SlotPickerModalProps> = ({
             <Search className="w-4 h-4 text-[#68736C] absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
-              autoFocus
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search Odisha, Andhra, Telangana, Tamil Nadu, North dishes..."
-              className="w-full pl-9 pr-3 py-1.5 text-sm bg-[#FAFBF9] border border-[#CFD6CE] rounded-lg text-[#18221D]"
+              className="w-full pl-9 pr-3 py-2 text-sm bg-[#FAFBF9] border border-[#CFD6CE] rounded-lg text-[#18221D]"
             />
           </div>
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-1 p-0.5 bg-[#F2F4F1] rounded-md overflow-x-auto">
+            <div className="flex items-center gap-1 p-0.5 bg-[#F2F4F1] rounded-md overflow-x-auto no-scrollbar max-w-full">
               {(['All', 'South Indian', 'East Indian', 'North Indian', 'West Indian'] as const).map((tab) => (
                 <button
                   key={tab}

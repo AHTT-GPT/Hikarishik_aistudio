@@ -71,17 +71,18 @@ export const SavePlanModal: React.FC<SavePlanModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#18221D]/45 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-[#18221D]/45 backdrop-blur-[2px]"
       role="dialog"
       aria-modal="true"
       aria-label="Save weekly meal plan"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg rounded-xl bg-[#FAFBF9] border border-[#E2E6E0] shadow-2xl overflow-hidden"
+        className="w-full max-w-lg max-h-[90dvh] flex flex-col rounded-t-2xl sm:rounded-xl bg-[#FAFBF9] border border-[#E2E6E0] shadow-2xl overflow-hidden pb-safe"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-[#E2E6E0]">
+        <div className="sm:hidden w-10 h-1 rounded-full bg-[#CFD6CE] mx-auto mt-2.5 shrink-0" />
+        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-[#E2E6E0] shrink-0">
           <h2 className="font-display text-xl font-semibold text-[#18221D]">
             Save weekly plan
           </h2>
@@ -89,13 +90,13 @@ export const SavePlanModal: React.FC<SavePlanModalProps> = ({
             type="button"
             onClick={onClose}
             aria-label="Close modal"
-            className="p-1.5 rounded-md text-[#48544E] hover:bg-[#ECEFE9] cursor-pointer"
+            className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-md text-[#48544E] hover:bg-[#ECEFE9] cursor-pointer"
           >
             <X className="w-4 h-4" />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-5 sm:p-6 space-y-4 overflow-y-auto flex-1">
           <div>
             <label className="block text-xs font-medium text-[#48544E] mb-1.5">
               Plan name

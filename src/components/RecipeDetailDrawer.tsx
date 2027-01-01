@@ -3,6 +3,7 @@ import {
   Bookmark,
   Check,
   Clock,
+  Heart,
   Pause,
   Play,
   Plus,
@@ -10,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { formatQuantity } from '../lib/grocery';
+import { getHealthTone, getRecipeNutrition } from '../lib/nutrition';
 import {
   DAYS,
   DayKey,
@@ -17,15 +19,27 @@ import {
   MealType,
   Recipe,
 } from '../types/mealPlan';
+import { NutritionPanel } from './NutritionPanel';
+import { RecipeCommentsSection } from './RecipeCommentsSection';
 import { RecipeVisual } from './RecipeVisual';
+import { ShareRecipeBar } from './ShareRecipeBar';
 
 interface RecipeDetailDrawerProps {
   recipe: Recipe | null;
   defaultServings: number;
   isFavorite: boolean;
+  isLiked: boolean;
+  likeCount: number;
+  isSignedIn: boolean;
+  currentUserId: string | null;
+  currentUserName: string | null;
   onClose: () => void;
   onToggleFavorite: (recipeId: string) => void;
+  onToggleLike: (recipeId: string) => void;
   onAssignToPlan: (recipeId: string, day: DayKey, meal: MealType) => void;
+  onSignIn: () => void;
+  onCommentCountChange: (recipeId: string, delta: number) => void;
+  onNotify: (msg: string) => void;
 }
 
 const SPICE_LABELS: Record<1 | 2 | 3, string> = {
@@ -44,9 +58,18 @@ export const RecipeDetailDrawer: React.FC<RecipeDetailDrawerProps> = ({
   recipe,
   defaultServings,
   isFavorite,
+  isLiked,
+  likeCount,
+  isSignedIn,
+  currentUserId,
+  currentUserName,
   onClose,
   onToggleFavorite,
+  onToggleLike,
   onAssignToPlan,
+  onSignIn,
+  onCommentCountChange,
+  onNotify,
 }) => {
   const [servings, setServings] = useState(defaultServings);
   const [checkedIngs, setCheckedIngs] = useState<Record<string, boolean>>({});
@@ -97,6 +120,8 @@ export const RecipeDetailDrawer: React.FC<RecipeDetailDrawerProps> = ({
   if (!recipe) return null;
 
   const scale = servings / recipe.baseServings;
+  const nutrition = getRecipeNutrition(recipe);
+  const healthTone = getHealthTone(nutrition.healthLevel);
 
   const handleStartStepTimer = (idx: number, durationMinutes: number) => {
     if (activeTimerStep === idx) {
@@ -133,15 +158,28 @@ export const RecipeDetailDrawer: React.FC<RecipeDetailDrawerProps> = ({
       onClick={onClose}
     >
       <div
-        className="w-full max-w-2xl h-full bg-[#FAFBF9] overflow-y-auto shadow-2xl border-l border-[#E2E6E0]"
+        className="w-full max-w-2xl h-[100dvh] bg-[#FAFBF9] overflow-y-auto shadow-2xl border-l border-[#E2E6E0] pb-safe"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Drawer sticky top actions */}
-        <div className="sticky top-0 z-20 flex items-center justify-between px-6 py-4 bg-[#FAFBF9]/95 backdrop-blur-sm border-b border-[#E2E6E0]">
+        <div className="sticky top-0 z-20 flex items-center justify-between px-4 sm:px-6 py-3 pt-safe bg-[#FAFBF9]/95 backdrop-blur-md border-b border-[#E2E6E0]">
           <div className="text-xs text-[#48544E] truncate">
             {recipe.region} <span aria-hidden="true">·</span> {recipe.nativeName}
           </div>
           <div className="flex items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => onToggleLike(recipe.id)}
+              aria-label={isLiked ? 'Unlike dish' : 'Like dish'}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${
+                isLiked
+                  ? 'border-[#C2410C] bg-[#FFF7ED] text-[#C2410C]'
+                  : 'border-[#CFD6CE] bg-white text-[#18221D] hover:border-[#C2410C] hover:text-[#C2410C]'
+              }`}
+            >
+              <Heart className="w-3.5 h-3.5" fill={isLiked ? 'currentColor' : 'none'} />
+              <span className="tabular-nums">{likeCount}</span>
+            </button>
             <button
               type="button"
               onClick={() => onToggleFavorite(recipe.id)}
@@ -152,13 +190,13 @@ export const RecipeDetailDrawer: React.FC<RecipeDetailDrawerProps> = ({
               }`}
             >
               <Bookmark className="w-3.5 h-3.5" fill={isFavorite ? 'currentColor' : 'none'} />
-              {isFavorite ? 'Saved' : 'Save Recipe'}
+              {isFavorite ? 'Saved' : 'Save'}
             </button>
             <button
               type="button"
               onClick={onClose}
               aria-label="Close recipe"
-              className="p-2 rounded-lg text-[#48544E] hover:bg-[#ECEFE9] hover:text-[#18221D] transition-colors cursor-pointer"
+              className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-[#48544E] hover:bg-[#ECEFE9] hover:text-[#18221D] transition-colors cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -188,7 +226,11 @@ export const RecipeDetailDrawer: React.FC<RecipeDetailDrawerProps> = ({
                 </>
               )}
               <span className="mx-2" aria-hidden="true">·</span>
-              {recipe.proteinGrams}g protein
+              {nutrition.calories} kcal
+              <span className="mx-2" aria-hidden="true">·</span>
+              <span className={`font-medium ${healthTone.text}`}>
+                {nutrition.healthLevel} ({nutrition.healthScore}/100)
+              </span>
             </p>
             <p className="text-[15px] text-[#35403B] leading-relaxed mt-4">
               {recipe.summary}
@@ -197,6 +239,10 @@ export const RecipeDetailDrawer: React.FC<RecipeDetailDrawerProps> = ({
               {recipe.heritageNote}
             </p>
           </div>
+
+          <ShareRecipeBar recipe={recipe} servings={servings} onNotify={onNotify} />
+
+          <NutritionPanel recipe={recipe} />
 
           {recipe.prepAlert && (
             <div className="rounded-lg border border-[#E5D5B5] bg-[#FCF8EE] px-4 py-3 text-sm text-[#6B470D]">
@@ -449,6 +495,17 @@ export const RecipeDetailDrawer: React.FC<RecipeDetailDrawerProps> = ({
               {recipe.pairings.join(' · ')}
             </div>
           </section>
+
+          <RecipeCommentsSection
+            recipeId={recipe.id}
+            recipeTitle={recipe.title}
+            currentUserId={currentUserId}
+            currentUserName={currentUserName}
+            isSignedIn={isSignedIn}
+            onSignIn={onSignIn}
+            onCommentCountChange={onCommentCountChange}
+            onNotify={onNotify}
+          />
         </div>
       </div>
     </div>
