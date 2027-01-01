@@ -1,0 +1,238 @@
+{
+  "entities": {
+    "SavedMealPlan": {
+      "title": "SavedMealPlan",
+      "description": "A user-saved weekly South Indian meal plan with 21 breakfast/lunch/dinner recipe slots.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Document identifier for the meal plan."
+        },
+        "ownerId": {
+          "type": "string",
+          "maxLength": 128,
+          "minLength": 1,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the plan owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "User-facing title for the weekly meal plan."
+        },
+        "regionFocus": {
+          "type": "string",
+          "enum": [
+            "All Regions",
+            "South India",
+            "North India",
+            "Tamil Nadu",
+            "Kerala",
+            "Karnataka",
+            "Andhra & Telangana",
+            "Punjab & Haryana",
+            "Rajasthan & Gujarat",
+            "Maharashtra & Goa",
+            "Bengal & East",
+            "Uttar Pradesh & Awadh",
+            "Kashmir & Himachal"
+          ],
+          "description": "Primary South Indian culinary region represented."
+        },
+        "dietaryStyle": {
+          "type": "string",
+          "enum": [
+            "Traditional Veg",
+            "High Protein",
+            "Light & Satvik",
+            "Festive"
+          ],
+          "description": "Dietary style label for the meal plan."
+        },
+        "servings": {
+          "type": "integer",
+          "description": "Household serving size between 1 and 12."
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional weekly prep notes such as batter fermentation reminders."
+        },
+        "slots": {
+          "type": "object",
+          "description": "Map of weekday meal keys (mon_breakfast..sun_dinner) to recipe IDs, max 21 keys."
+        },
+        "isFavorite": {
+          "type": "boolean",
+          "description": "Whether this plan is pinned in the Favorites section."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the plan was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the plan was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "name",
+        "regionFocus",
+        "dietaryStyle",
+        "servings",
+        "notes",
+        "slots",
+        "isFavorite",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GroceryListState": {
+      "title": "GroceryListState",
+      "description": "Checked and custom grocery items linked to a saved weekly meal plan.",
+      "type": "object",
+      "properties": {
+        "planId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Identifier of the parent SavedMealPlan document."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "checkedItems": {
+          "type": "array",
+          "description": "List of checked ingredient keys (max 150 strings)."
+        },
+        "customItems": {
+          "type": "array",
+          "description": "List of custom user-added grocery items (max 30 strings)."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when grocery state was last updated."
+        }
+      },
+      "required": [
+        "planId",
+        "ownerId",
+        "checkedItems",
+        "customItems",
+        "updatedAt"
+      ]
+    },
+    "FavoriteRecipe": {
+      "title": "FavoriteRecipe",
+      "description": "A bookmarked traditional South Indian recipe saved by a user.",
+      "type": "object",
+      "properties": {
+        "recipeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Catalog recipe identifier."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Optional personal cooking note for this recipe."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when bookmarked."
+        }
+      },
+      "required": [
+        "recipeId",
+        "ownerId",
+        "note",
+        "createdAt"
+      ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Non-PII household meal planning preferences for a user.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the owner."
+        },
+        "defaultServings": {
+          "type": "integer",
+          "description": "Default household serving count between 1 and 12."
+        },
+        "activePlanId": {
+          "type": "string",
+          "maxLength": 128,
+          "description": "Most recently opened meal plan identifier."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest preference update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "defaultServings",
+        "activePlanId",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/mealPlans/{planId}": {
+      "schema": {
+        "$ref": "#/entities/SavedMealPlan"
+      },
+      "description": "Per-user saved weekly South Indian meal plans and favorites."
+    },
+    "/users/{userId}/groceryStates/{planId}": {
+      "schema": {
+        "$ref": "#/entities/GroceryListState"
+      },
+      "description": "Per-plan grocery checkbox and custom pantry items owned by the user."
+    },
+    "/users/{userId}/favoriteRecipes/{recipeId}": {
+      "schema": {
+        "$ref": "#/entities/FavoriteRecipe"
+      },
+      "description": "Bookmarked traditional South Indian recipes for quick reuse."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": {
+        "$ref": "#/entities/UserPreferences"
+      },
+      "description": "Non-PII household serving preferences scoped to the signed-in user."
+    }
+  }
+}

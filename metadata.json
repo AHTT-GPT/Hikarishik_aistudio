@@ -1,0 +1,6 @@
+{
+  "name": "Dakshin Table",
+  "description": "Weekly South Indian meal planning studio with consolidated grocery lists, traditional recipes, step-by-step cooking instructions, and saved favorite plans.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

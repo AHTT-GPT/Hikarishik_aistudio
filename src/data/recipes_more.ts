@@ -1,0 +1,1456 @@
+import { Recipe } from '../types/mealPlan';
+
+export const MORE_INDIAN_RECIPES: Recipe[] = [
+  // ---- NORTH & WEST/EAST BREAKFASTS ----
+  {
+    id: 'aloo-paratha-curd',
+    title: 'Aloo Paratha & White Makhan',
+    nativeName: 'Punjabi Aloo Paratha',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['breakfast', 'dinner'],
+    dietaryStyle: 'Traditional Veg',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 20,
+    soakHours: 0,
+    proteinGrams: 9,
+    summary:
+      'Flaky golden whole-wheat flatbreads stuffed with ajwain- and amchur-spiced mashed potatoes, topped with melting butter and served with chilled curd and mango pickle.',
+    heritageNote:
+      'A quintessential winter morning across Punjab and Delhi dhabas—the secret is cooling and crumbling the potatoes completely dry so the paratha puffs evenly without tearing.',
+    imageUrl: '/src/assets/images/dish_aloo_paratha_1798826760416.jpg',
+    accentHue: 'amber',
+    pairings: ['Thick plain yogurt', 'Mango pickle', 'Masala chai'],
+    ingredients: [
+      { name: 'Whole wheat flour (atta)', quantity: 2.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Potatoes (medium)', quantity: 5, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Boiled & peeled' },
+      { name: 'Green chilies', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Finely minced' },
+      { name: 'Ginger', quantity: 1, unit: 'inch', aisle: 'Fresh Produce & Greens', prepNote: 'Grated' },
+      { name: 'Coriander leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Carom seeds (ajwain)', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Dry mango powder (amchur)', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Garam masala', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Red chili powder', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Unsalted white butter / ghee', quantity: 4, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Thick plain yogurt (curd)', quantity: 1.5, unit: 'cups', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Sea salt', quantity: 1, unit: 'to taste', aisle: 'Pantry & Accompaniments' },
+    ],
+    steps: [
+      {
+        title: 'Knead soft, rested dough',
+        instruction:
+          'Combine atta, a pinch of salt, half the ajwain, and warm water into a supple smooth dough. Rest covered for 15 minutes so gluten relaxes and rolls seamlessly.',
+        durationMinutes: 15,
+      },
+      {
+        title: 'Season the potato filling',
+        instruction:
+          'Grate cooled boiled potatoes cleanly. Fold in minced green chilies, ginger, coriander, amchur, garam masala, chili powder, and salt without over-mashing into glue.',
+        durationMinutes: 6,
+        tip: 'Add salt to the filling right before rolling to keep moisture locked out.',
+      },
+      {
+        title: 'Stuff, roll & blister golden',
+        instruction:
+          'Fill a dough ball generously with potato mix, pinch shut, dust with atta, and roll gently from the edges inward. Cook on a hot iron tawa, brushing ghee until crisp brown spots form on both sides.',
+        durationMinutes: 12,
+      },
+    ],
+  },
+  {
+    id: 'chole-bhature',
+    title: 'Punjabi Chole Bhature',
+    nativeName: 'Amritsari Chole & Bhatura',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['breakfast', 'lunch'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 25,
+    cookMinutes: 40,
+    soakHours: 8,
+    proteinGrams: 15,
+    summary:
+      'Dark, tangy tea-infused chickpea curry simmered with roasted anardana, black cardamom, and ginger beside pillowy golden leavened bhature.',
+    heritageNote:
+      'Steeping black tea leaves or dried amla with the chickpeas imparts the unmistakable deep mahogany hue and subtle tannic backbone of Old Delhi and Amritsari chole.',
+    imageUrl: '/src/assets/images/dish_chole_bhature_1798826758649.jpg',
+    accentHue: 'amber',
+    pairings: ['Pickled red onions', 'Green chili & lemon wedge', 'Sweet lassi'],
+    prepAlert: 'Soak dried Kabuli chickpeas 8 hrs overnight with a pinch of baking soda.',
+    ingredients: [
+      { name: 'Kabuli chickpeas (dried)', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'All-purpose flour (maida)', quantity: 2, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Semolina (sooji / rava)', quantity: 3, unit: 'tbsp', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Thick plain yogurt (curd)', quantity: 0.5, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Red onions', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Finely chopped' },
+      { name: 'Ripe tomatoes', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Pureed' },
+      { name: 'Ginger-garlic paste', quantity: 1.5, unit: 'tbsp', aisle: 'Fresh Produce & Greens' },
+      { name: 'Chole masala', quantity: 2.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Black tea bags', quantity: 2, unit: 'pcs', aisle: 'Pantry & Accompaniments' },
+      { name: 'Black cardamom pods', quantity: 2, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Pomegranate seeds powder (anardana)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Neutral cooking oil', quantity: 4, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Simmer dark tea-tinted chickpeas',
+        instruction:
+          'Pressure cook soaked chickpeas with black tea bags, black cardamom, bay leaf, and salt until tender and creamy. Discard tea bags, reserving the dark broth.',
+        durationMinutes: 25,
+      },
+      {
+        title: 'Rest fermented bhatura dough',
+        instruction:
+          'Knead maida, semolina, yogurt, a pinch of baking soda, sugar, salt, and warm water into a soft elastic dough. Cover and rest 2 hours.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Braise rich spiced chole curry',
+        instruction:
+          'Sauté onions deeply golden, stir in ginger-garlic paste, tomato puree, chole masala, and anardana until oil glistens. Fold in chickpeas and simmer with reserved dark broth until thick and glossy.',
+        durationMinutes: 18,
+      },
+      {
+        title: 'Fry crisp puffed bhature',
+        instruction:
+          'Roll oval discs evenly and slide into shimmering hot oil, pressing gently with a slotted spoon until they balloon golden brown.',
+        durationMinutes: 8,
+      },
+    ],
+  },
+  {
+    id: 'kanda-poha',
+    title: 'Kanda Batata Poha',
+    nativeName: 'Maharashtrian Poha',
+    tradition: 'West Indian',
+    region: 'Maharashtra & Goa',
+    mealTypes: ['breakfast'],
+    dietaryStyle: 'Light & Satvik',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 10,
+    cookMinutes: 15,
+    soakHours: 0,
+    proteinGrams: 6,
+    summary:
+      'Fluffy lemon-tinted flattened rice tossed with caramelized onions, golden diced potatoes, crunchy peanuts, fresh coconut, and crisp sev.',
+    heritageNote:
+      'A beloved weekday morning staple across Pune and Mumbai—rinsing thick poha cleanly and letting it steam covered keeps every flake light and distinct.',
+    accentHue: 'amber',
+    pairings: ['Fine nylon sev', 'Fresh lime wedge', 'Cutting chai'],
+    ingredients: [
+      { name: 'Thick flattened rice (poha)', quantity: 2.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Red onions', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Diced' },
+      { name: 'Potatoes (medium)', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Small cubes' },
+      { name: 'Roasted peanuts', quantity: 0.33, unit: 'cup', aisle: 'Pantry & Accompaniments' },
+      { name: 'Green chilies', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Mustard seeds', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Turmeric powder', quantity: 0.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Curry leaves', quantity: 2, unit: 'sprigs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Lemons', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Coriander leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Fresh grated coconut', quantity: 0.25, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Rinse & hydrate poha',
+        instruction:
+          'Rinse thick poha twice in a colander under cool water, drain completely, and toss gently with turmeric, a pinch of sugar, and salt. Rest 8 minutes.',
+        durationMinutes: 8,
+      },
+      {
+        title: 'Crisp peanuts & potatoes',
+        instruction:
+          'Pop mustard seeds and curry leaves in warm oil. Fry peanuts crisp, add diced potatoes until golden-tender, then soften onions and slit green chilies.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Steam fluffy & garnish',
+        instruction:
+          'Fold hydrated poha gently through the pan, cover on lowest flame 3 minutes, turn off heat, squeeze fresh lemon, and top with coriander and coconut.',
+        durationMinutes: 4,
+      },
+    ],
+  },
+  {
+    id: 'besan-chilla',
+    title: 'Spiced Besan Chilla & Mint Chutney',
+    nativeName: 'Besan Pudla',
+    tradition: 'North Indian',
+    region: 'Uttar Pradesh & Awadh',
+    mealTypes: ['breakfast', 'dinner'],
+    dietaryStyle: 'High Protein',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 10,
+    cookMinutes: 15,
+    soakHours: 0,
+    proteinGrams: 14,
+    summary:
+      'Savory golden chickpea-flour crepes loaded with fine onions, tomatoes, ajwain, and grated paneer, served hot with vibrant mint-coriander chutney.',
+    heritageNote:
+      'Zero soaking needed—ready in 25 minutes from pantry chickpea flour, making it a lifesaver on busy weekday mornings or light high-protein dinners.',
+    accentHue: 'emerald',
+    pairings: ['Mint-coriander chutney', 'Sweet tamarind chutney'],
+    ingredients: [
+      { name: 'Chickpea flour (besan)', quantity: 2, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Paneer (cottage cheese)', quantity: 100, unit: 'g', aisle: 'Coconut, Dairy & Fats', prepNote: 'Finely crumbled' },
+      { name: 'Red onions', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Carom seeds (ajwain)', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Turmeric powder', quantity: 0.25, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Fresh mint leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Coriander leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ghee', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Whisk lump-free batter',
+        instruction:
+          'Whisk besan, turmeric, ajwain, salt, and water into a smooth pouring batter. Fold in finely diced onion, tomato, green chili, and coriander.',
+        durationMinutes: 5,
+      },
+      {
+        title: 'Crisp & stuff with paneer',
+        instruction:
+          'Spread thinly over a lightly greased hot tawa, drizzle ghee along edges, sprinkle crumbled paneer once set, cook both sides golden, and fold with fresh mint chutney.',
+        durationMinutes: 8,
+      },
+    ],
+  },
+  {
+    id: 'moong-dal-dhokla',
+    title: 'Khaman Dhokla & Green Chutney',
+    nativeName: 'Surti Khaman Dhokla',
+    tradition: 'West Indian',
+    region: 'Rajasthan & Gujarat',
+    mealTypes: ['breakfast'],
+    dietaryStyle: 'Light & Satvik',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 10,
+    cookMinutes: 20,
+    soakHours: 0,
+    proteinGrams: 10,
+    summary:
+      'Spongy steamed golden gram-flour squares drenched in sweet-tangy mustard, curry leaf, and green-chili tempering.',
+    heritageNote:
+      'A featherlight Gujarat breakfast favorite—drizzling warm lemon-sugar tadka water across hot steamed squares gives every bite its signature juicy bounce.',
+    accentHue: 'amber',
+    pairings: ['Coriander-mint chutney', 'Sweet date-tamarind chutney'],
+    ingredients: [
+      { name: 'Chickpea flour (besan)', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Thick plain yogurt (curd)', quantity: 0.5, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Fruit salt / baking powder', quantity: 1, unit: 'tsp', aisle: 'Pantry & Accompaniments' },
+      { name: 'Mustard seeds', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Green chilies', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Curry leaves', quantity: 2, unit: 'sprigs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Lemons', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Sugar / jaggery', quantity: 1.5, unit: 'tbsp', aisle: 'Pantry & Accompaniments' },
+      { name: 'Fresh grated coconut', quantity: 0.25, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Steam airy golden squares',
+        instruction:
+          'Whisk besan, yogurt, turmeric, ginger paste, salt, and water smooth. Fold in fruit salt right before pouring into a greased pan; steam covered until a skewer exits clean.',
+        durationMinutes: 16,
+      },
+      {
+        title: 'Spoon sweet-tangy tadka',
+        instruction:
+          'Crackle mustard seeds, curry leaves, and slit green chilies in warm oil. Add water, sugar, and lemon juice; spoon gently over sliced warm dhokla squares.',
+        durationMinutes: 5,
+      },
+    ],
+  },
+  {
+    id: 'bedmi-puri-aloo',
+    title: 'Bedmi Puri & Hing Aloo Sabzi',
+    nativeName: 'Banarasi Bedmi & Dubki Aloo',
+    tradition: 'North Indian',
+    region: 'Uttar Pradesh & Awadh',
+    mealTypes: ['breakfast'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 25,
+    soakHours: 2,
+    proteinGrams: 10,
+    summary:
+      'Crisp fennel-and-urad-dal stuffed wheat puris paired with tangy no-onion, no-garlic asafoetida potato curry.',
+    heritageNote:
+      'Served hot at sunrise along the ghats of Varanasi and Mathura—crushing the boiled potatoes by hand rather than slicing thickens the curry naturally.',
+    accentHue: 'amber',
+    pairings: ['Green mango chutney', 'Spiced sweet pumpkin'],
+    prepAlert: 'Soak split urad dal 2 hrs before grinding coarse for the puri dough.',
+    ingredients: [
+      { name: 'Whole wheat flour (atta)', quantity: 2, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Whole skinned urad dal', quantity: 0.5, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Potatoes (medium)', quantity: 5, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Asafoetida (hing)', quantity: 0.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Fennel seeds (saunf)', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Coriander powder', quantity: 1.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Dry mango powder (amchur)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Ghee', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Simmer hing-tomato potato curry',
+        instruction:
+          'Pop cumin, generous hing, grated ginger, and chopped tomatoes in ghee with coriander and chili powders. Crumble boiled potatoes by hand directly into the pot, add warm water, and simmer thick.',
+        durationMinutes: 16,
+      },
+      {
+        title: 'Fry spiced bedmi puris',
+        instruction:
+          'Mix coarsely ground soaked urad dal, fennel, and salt into whole wheat flour; knead firm, roll discs, and fry golden and crisp.',
+        durationMinutes: 12,
+      },
+    ],
+  },
+  {
+    id: 'luchi-aloo-dum',
+    title: 'Bengali Luchi & Aloor Dum',
+    nativeName: 'Luchi & Niramish Aloor Dum',
+    tradition: 'East Indian',
+    region: 'Bengal & East',
+    mealTypes: ['breakfast', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 30,
+    soakHours: 0,
+    proteinGrams: 7,
+    summary:
+      'Delicate pearl-white puffed flatbreads paired with glossy baby potatoes slow-cooked in Kashmiri red chili, ginger, cumin, and mustard oil.',
+    heritageNote:
+      'The proud Sunday morning ritual of Kolkata homes—warming a touch of Bengali garam masala and ghee at the end perfumes the whole dining room.',
+    accentHue: 'slate',
+    pairings: ['Bengali cholar dal', 'Sweet tomato chutney'],
+    ingredients: [
+      { name: 'Baby potatoes', quantity: 500, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'All-purpose flour (maida)', quantity: 2, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Ripe tomatoes', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ginger', quantity: 1.5, unit: 'inch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Kashmiri red chili powder', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Cumin powder', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Bay leaves', quantity: 2, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Mustard oil', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Ghee', quantity: 2, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Sear golden baby potatoes',
+        instruction:
+          'Boil and peel baby potatoes, prick gently with a fork, and shallow-fry in mustard oil with turmeric until faintly crusted gold.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Braise aloor dum slowly',
+        instruction:
+          'Temper bay leaves and cumin, add ginger-tomato puree, Kashmiri chili, cumin powder, and a pinch of sugar. Fold potatoes in with warm water and finish glossy with ghee.',
+        durationMinutes: 16,
+      },
+      {
+        title: 'Puff delicate white luchis',
+        instruction:
+          'Knead smooth maida dough with ghee and warm water, roll thin circles, and fry swiftly until snow-white and airy.',
+        durationMinutes: 10,
+      },
+    ],
+  },
+  {
+    id: 'misal-pav',
+    title: 'Kolhapuri Misal Pav',
+    nativeName: 'Zanzanit Misal Pav',
+    tradition: 'West Indian',
+    region: 'Maharashtra & Goa',
+    mealTypes: ['breakfast', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 3,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 30,
+    soakHours: 8,
+    proteinGrams: 16,
+    summary:
+      'Fiery sprouted moth-bean curry crowned with glistening red kat gravy, crunchy farsan, minced onion, and soft toasted butter pav.',
+    heritageNote:
+      'Every town in Maharashtra claims its own misal style—Kolhapuri relies on roasted dry coconut, sesame, and bold red chili for electric warmth.',
+    accentHue: 'amber',
+    pairings: ['Soft butter pav', 'Fresh lime & chopped onion', 'Buttermilk'],
+    prepAlert: 'Soak and sprout moth beans (matki) 1 day ahead.',
+    ingredients: [
+      { name: 'Sprouted moth beans (matki)', quantity: 2, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Soft pav bread rolls', quantity: 8, unit: 'pcs', aisle: 'Pantry & Accompaniments' },
+      { name: 'Red onions', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Dry coconut (copra)', quantity: 0.33, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Ripe tomatoes', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Goda / Kolhapuri masala', quantity: 2.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Crunchy farsan mix', quantity: 1, unit: 'cup', aisle: 'Pantry & Accompaniments' },
+      { name: 'Garlic cloves', quantity: 6, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Neutral cooking oil', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Blend roasted coconut-onion masala',
+        instruction:
+          'Roast sliced onion, dry coconut, garlic, and ginger golden. Grind silky with chopped tomato and Kolhapuri masala.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Simmer fiery tarri curry',
+        instruction:
+          'Fry masala paste until glossy oil separates, fold in sprouted matki with generous hot water and salt, and simmer gently until tender.',
+        durationMinutes: 20,
+      },
+      {
+        title: 'Layer & serve hot',
+        instruction:
+          'Spoon sprouts into deep bowls, scatter crunchy farsan, raw onion, and coriander, ladle hot spicy kat broth over top, and serve beside buttered pav.',
+        durationMinutes: 3,
+      },
+    ],
+  },
+
+  // ---- NORTH & WEST/EAST LUNCH & DINNER CURRIES ----
+  {
+    id: 'paneer-butter-masala',
+    title: 'Paneer Butter Masala & Garlic Naan',
+    nativeName: 'Butter Paneer Makhani',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 30,
+    soakHours: 0,
+    proteinGrams: 17,
+    summary:
+      'Velvety heirloom tomato and soaked cashew curry gently sweetened with butter, Kashmiri chili, green cardamom, and crushed kasuri methi around golden paneer.',
+    heritageNote:
+      'Simmering whole aromatics with tomatoes and blending twice through a fine sieve creates the signature restaurant-smooth makhani silk.',
+    imageUrl: '/src/assets/images/dish_paneer_butter_masala_1798826758618.jpg',
+    accentHue: 'amber',
+    pairings: ['Garlic butter naan', 'Jeera basmati rice', 'Pickled onions'],
+    ingredients: [
+      { name: 'Paneer (cottage cheese)', quantity: 400, unit: 'g', aisle: 'Coconut, Dairy & Fats', prepNote: 'Cubed' },
+      { name: 'Ripe tomatoes', quantity: 5, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Cashew nuts (whole)', quantity: 0.33, unit: 'cup', aisle: 'Pantry & Accompaniments', prepNote: 'Soaked warm 20m' },
+      { name: 'Unsalted white butter / ghee', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Fresh heavy cream', quantity: 0.25, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Ginger-garlic paste', quantity: 1, unit: 'tbsp', aisle: 'Fresh Produce & Greens' },
+      { name: 'Kashmiri red chili powder', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Dried fenugreek leaves (kasuri methi)', quantity: 1.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Green cardamom pods', quantity: 3, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Garam masala', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Garlic naan / roti', quantity: 4, unit: 'pcs', aisle: 'Pantry & Accompaniments' },
+    ],
+    steps: [
+      {
+        title: 'Simmer & strain velvet base',
+        instruction:
+          'Cook chopped tomatoes, soaked cashews, cardamom, bay leaf, ginger, and a pinch of salt until completely soft. Cool briefly, blend silky smooth, and strain through a fine mesh.',
+        durationMinutes: 18,
+      },
+      {
+        title: 'Bloom Kashmiri chili in butter',
+        instruction:
+          'Melt butter on low heat, stir in Kashmiri red chili powder for luminous color, then pour in strained makhani puree and simmer 10 minutes until lightly thickened.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Fold seared paneer & kasuri methi',
+        instruction:
+          'Gently drop warm golden paneer cubes into the simmering curry with garam masala, palm-rubbed kasuri methi, and cream. Serve right away with charred garlic naan.',
+        durationMinutes: 5,
+      },
+    ],
+  },
+  {
+    id: 'dal-makhani',
+    title: 'Dal Makhani & Jeera Rice',
+    nativeName: 'Punjabi Kaali Dal',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 50,
+    soakHours: 8,
+    proteinGrams: 16,
+    summary:
+      'Whole black urad lentils and red kidney beans slow-simmered until creamy with tomato butter, ginger, Kashmiri chili, and fresh cream.',
+    heritageNote:
+      'Patience transforms simple black lentils into velvet—rubbing soaked beans cleanly clears dark skins for that luminous copper-red finish.',
+    imageUrl: '/src/assets/images/dish_dal_makhani_1798826761060.jpg',
+    accentHue: 'slate',
+    pairings: ['Basmati jeera rice', 'Laccha paratha', 'Sirka pyaz'],
+    prepAlert: 'Soak whole black urad dal & rajma 8 hrs overnight; scrub lightly before cooking.',
+    ingredients: [
+      { name: 'Whole black urad dal (sabut)', quantity: 1, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Red kidney beans (rajma)', quantity: 0.25, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Basmati rice', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Ripe tomatoes', quantity: 4, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Smoothly pureed' },
+      { name: 'Ginger-garlic paste', quantity: 1.5, unit: 'tbsp', aisle: 'Fresh Produce & Greens' },
+      { name: 'Unsalted white butter / ghee', quantity: 4, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Fresh heavy cream', quantity: 0.33, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Kashmiri red chili powder', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Dried fenugreek leaves (kasuri methi)', quantity: 1, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Cumin seeds (jeera)', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+    ],
+    steps: [
+      {
+        title: 'Cook lentils butter-soft',
+        instruction:
+          'Pressure cook scrubbed black urad dal and rajma with generous water and salt until beans mash effortlessly between fingers.',
+        durationMinutes: 28,
+      },
+      {
+        title: 'Slow-simmer tomato butter emulsion',
+        instruction:
+          'Melt butter, cook ginger-garlic paste, Kashmiri chili, and fresh tomato puree until glossy. Pour in cooked lentils and lightly mash against the pot wall while simmering gently on low heat.',
+        durationMinutes: 25,
+        tip: 'Stir occasionally so creamy starches release without scorching the base.',
+      },
+      {
+        title: 'Finish with cream & jeera rice',
+        instruction:
+          'Swirl in cream, crushed kasuri methi, and a knob of butter. Serve steaming beside fluffy cumin-tempered basmati rice.',
+        durationMinutes: 5,
+      },
+    ],
+  },
+  {
+    id: 'palak-paneer',
+    title: 'Palak Paneer & Phulka Roti',
+    nativeName: 'Saag Paneer',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 25,
+    soakHours: 0,
+    proteinGrams: 18,
+    summary:
+      'Jewel-emerald blanched spinach curry perfumed with golden fried garlic, green chilies, cumin, and softly seared paneer cubes.',
+    heritageNote:
+      'Shocking blanched spinach immediately in ice water locks in vibrant bright chlorophyll green instead of muddy olive.',
+    imageUrl: '/src/assets/images/dish_palak_paneer_1798826761351.jpg',
+    accentHue: 'emerald',
+    pairings: ['Whole wheat phulka roti', 'Onion-lemon salad'],
+    ingredients: [
+      { name: 'Fresh spinach leaves (palak)', quantity: 2, unit: 'bunches', aisle: 'Fresh Produce & Greens' },
+      { name: 'Paneer (cottage cheese)', quantity: 350, unit: 'g', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Red onions', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Garlic cloves', quantity: 7, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green chilies', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Cumin seeds (jeera)', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Garam masala', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Whole wheat flour (atta)', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Ghee', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Blanch & shock spinach',
+        instruction:
+          'Wilt washed spinach in boiling salted water for 2 minutes, plunge straight into ice-cold water, then blend smoothly with green chilies and a few coriander sprigs.',
+        durationMinutes: 6,
+      },
+      {
+        title: 'Build aromatic garlic base',
+        instruction:
+          'Crackle cumin seeds in ghee, sauté finely diced onion, ginger, garlic, and chopped tomato softly until tender. Fold in vibrant spinach puree and simmer gently 6 minutes.',
+        durationMinutes: 12,
+      },
+      {
+        title: 'Crown with paneer & crisp garlic tadka',
+        instruction:
+          'Fold in pan-seared golden paneer and garam masala. Top with sizzling sliced garlic and dried red chili tempered in 1 tsp ghee; serve with warm phulkas.',
+        durationMinutes: 5,
+      },
+    ],
+  },
+  {
+    id: 'rajma-chawal',
+    title: 'Jammu Rajma Chawal',
+    nativeName: 'Punjabi Rajma Masala',
+    tradition: 'North Indian',
+    region: 'Kashmir & Himachal',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 40,
+    soakHours: 8,
+    proteinGrams: 16,
+    summary:
+      'Hearty red kidney beans braised in caramelized onion-tomato masala with freshly crushed coriander, ginger, and ghee over steaming basmati rice.',
+    heritageNote:
+      'Nothing defines Sunday afternoon comfort across Northern India quite like thick velvety rajma ladled generously over fluffy white rice.',
+    accentHue: 'amber',
+    pairings: ['Steamed basmati rice', 'Kachumber salad', 'Spiced buttermilk'],
+    prepAlert: 'Soak dried red kidney beans (rajma) 8 hrs overnight.',
+    ingredients: [
+      { name: 'Red kidney beans (rajma)', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Basmati rice', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Red onions', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 4, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ginger-garlic paste', quantity: 1.5, unit: 'tbsp', aisle: 'Fresh Produce & Greens' },
+      { name: 'Coriander powder', quantity: 1.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Kashmiri red chili powder', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Garam masala', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Ghee', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Coriander leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+    ],
+    steps: [
+      {
+        title: 'Cook rajma silky tender',
+        instruction:
+          'Pressure cook soaked rajma with salt, bay leaf, and black cardamom until completely soft and buttery inside.',
+        durationMinutes: 28,
+      },
+      {
+        title: 'Simmer deep onion-tomato gravy',
+        instruction:
+          'Caramelize onions thoroughly in ghee, add ginger-garlic paste, tomato puree, and spices until oil floats. Add rajma with broth, lightly mash 2 tbsp beans to thicken, and simmer covered 15 minutes.',
+        durationMinutes: 18,
+      },
+    ],
+  },
+  {
+    id: 'dal-tadka',
+    title: 'Dhaba Dal Tadka',
+    nativeName: 'Pili Dal Fry',
+    tradition: 'North Indian',
+    region: 'Uttar Pradesh & Awadh',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 10,
+    cookMinutes: 25,
+    soakHours: 0,
+    proteinGrams: 13,
+    summary:
+      'Golden split pigeon peas and red lentils whipped creamy and finished with a dramatic smoky ghee tadka of cumin, garlic, hing, and dried red chilies.',
+    heritageNote:
+      'The double-tadka method—half simmered inside the lentils and half sizzled hot over the serving bowl—delivers unforgettable aroma.',
+    accentHue: 'amber',
+    pairings: ['Basmati jeera rice', 'Phulka roti', 'Roasted papad'],
+    ingredients: [
+      { name: 'Toor dal (split pigeon peas)', quantity: 0.75, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Yellow moong dal', quantity: 0.25, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Red onions', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Garlic cloves', quantity: 6, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Dried red chilies', quantity: 3, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Cumin seeds (jeera)', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Asafoetida (hing)', quantity: 0.25, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Ghee', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Coriander leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+    ],
+    steps: [
+      {
+        title: 'Cook lentils smooth',
+        instruction:
+          'Pressure cook washed toor and moong dal with turmeric, salt, and water until creamy; whisk gently.',
+        durationMinutes: 15,
+      },
+      {
+        title: 'Build first onion-tomato base',
+        instruction:
+          'Sauté finely chopped onion, ginger, half the garlic, and tomatoes in 1 tbsp ghee with coriander powder. Simmer with cooked dal 8 minutes.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Pour sizzling ghee tadka',
+        instruction:
+          'Heat remaining ghee in a ladle. Crackle cumin, hing, sliced garlic until pale gold, whole red chilies, and a dash of Kashmiri chili off flame. Pour sizzling straight over the dal.',
+        durationMinutes: 3,
+      },
+    ],
+  },
+  {
+    id: 'chana-masala',
+    title: 'Amritsari Chana Masala',
+    nativeName: 'Pindi Chana Curry',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 30,
+    soakHours: 8,
+    proteinGrams: 15,
+    summary:
+      'Hearty everyday chickpea curry layered with roasted cumin, coriander, ginger, tomatoes, and tangy amchur—lighter than restaurant chole.',
+    heritageNote:
+      'Ideal alongside weeknight jeera rice or crisp whole-wheat chapatis, keeping rich spice depth with minimal oil.',
+    accentHue: 'amber',
+    pairings: ['Jeera rice', 'Whole wheat phulka', 'Onion rings'],
+    prepAlert: 'Soak dried chickpeas 8 hrs overnight.',
+    ingredients: [
+      { name: 'Kabuli chickpeas (dried)', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Red onions', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ginger-garlic paste', quantity: 1, unit: 'tbsp', aisle: 'Fresh Produce & Greens' },
+      { name: 'Chole masala', quantity: 2, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Dry mango powder (amchur)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Cumin seeds (jeera)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Coriander leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Neutral cooking oil', quantity: 2, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Cook tender chickpeas',
+        instruction:
+          'Pressure cook soaked chickpeas with salt, bay leaf, and water until soft.',
+        durationMinutes: 22,
+      },
+      {
+        title: 'Simmer tangy masala curry',
+        instruction:
+          'Sauté cumin, onions, ginger-garlic paste, and tomatoes with chole masala and amchur until glossy. Fold in chickpeas and simmer 12 minutes to thicken.',
+        durationMinutes: 14,
+      },
+    ],
+  },
+  {
+    id: 'kadai-paneer',
+    title: 'Kadai Paneer & Tandoori Roti',
+    nativeName: 'Karahi Paneer',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 25,
+    soakHours: 0,
+    proteinGrams: 17,
+    summary:
+      'Seared paneer cubes and crunchy bell peppers tossed in freshly pounded coriander-red chili kadai masala with chunky tomato gravy.',
+    heritageNote:
+      'Coarsely pounding toasted coriander seeds and whole dried chilies in a mortar delivers the bold smoky punch of a roadside iron kadai.',
+    accentHue: 'amber',
+    pairings: ['Tandoori roti', 'Garlic naan', 'Mint chutney'],
+    ingredients: [
+      { name: 'Paneer (cottage cheese)', quantity: 350, unit: 'g', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Bell peppers (capsicum)', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Square petals' },
+      { name: 'Red onions', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Coriander seeds', quantity: 2, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Dried Kashmiri red chilies', quantity: 4, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Fennel seeds (saunf)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Dried fenugreek leaves (kasuri methi)', quantity: 1, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Ghee', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Pound fresh kadai masala',
+        instruction:
+          'Dry-roast coriander seeds, whole red chilies, fennel, and a few peppercorns until aromatic; crush coarsely.',
+        durationMinutes: 4,
+      },
+      {
+        title: 'Flash-sear peppers & simmer curry',
+        instruction:
+          'Blister bell pepper and onion petals in ghee, set aside. Cook minced onion, ginger-garlic, tomatoes, and pounded kadai masala until glossy. Toss paneer and crisp peppers back in with kasuri methi.',
+        durationMinutes: 16,
+      },
+    ],
+  },
+  {
+    id: 'baingan-bharta',
+    title: 'Smoky Baingan Bharta',
+    nativeName: 'Bhuna Baingan',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['dinner'],
+    isCurry: true,
+    dietaryStyle: 'Light & Satvik',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 25,
+    soakHours: 0,
+    proteinGrams: 5,
+    summary:
+      'Open-flame charred globe eggplant mashed smoky and folded through caramelized onions, sweet green peas, tomatoes, garlic, and mustard oil.',
+    heritageNote:
+      'Roasting the whole brinjal directly over live flame infuses authentic rustic smokiness that no oven can quite duplicate.',
+    accentHue: 'slate',
+    pairings: ['Whole wheat phulka', 'Boondi raita'],
+    ingredients: [
+      { name: 'Large globe eggplant (baingan)', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green peas', quantity: 0.5, unit: 'cup', aisle: 'Fresh Produce & Greens' },
+      { name: 'Red onions', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Garlic cloves', quantity: 6, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green chilies', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Mustard oil', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Coriander leaves', quantity: 0.5, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+    ],
+    steps: [
+      {
+        title: 'Char eggplant over open flame',
+        instruction:
+          'Rub eggplants lightly with oil and roast directly over medium flame turning regularly until blistered black and collapsed soft. Steam covered 5 minutes, peel clean, and mash coarsely.',
+        durationMinutes: 14,
+      },
+      {
+        title: 'Fold through aromatic masala',
+        instruction:
+          'Heat mustard oil to smoke point, cool slightly, sauté garlic, onions, green chilies, tomatoes, and peas until sweet. Stir in smoky eggplant mash and cook dry-glossy.',
+        durationMinutes: 12,
+      },
+    ],
+  },
+  {
+    id: 'malai-kofta',
+    title: 'Malai Kofta in Cashew Gravy',
+    nativeName: 'Shahi Malai Kofta',
+    tradition: 'North Indian',
+    region: 'Uttar Pradesh & Awadh',
+    mealTypes: ['dinner'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 25,
+    cookMinutes: 30,
+    soakHours: 0,
+    proteinGrams: 13,
+    summary:
+      'Melt-in-the-mouth golden paneer-and-potato dumplings nestled in silky saffron-cardamom cashew-tomato gravy.',
+    heritageNote:
+      'Always ladle the hot gravy right around the crisp koftas just before serving so their delicate exteriors stay supple yet structured.',
+    accentHue: 'amber',
+    pairings: ['Garlic naan', 'Saffron pulao'],
+    ingredients: [
+      { name: 'Paneer (cottage cheese)', quantity: 250, unit: 'g', aisle: 'Coconut, Dairy & Fats', prepNote: 'Finely grated' },
+      { name: 'Potatoes (medium)', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Boiled & grated' },
+      { name: 'Cashew nuts (whole)', quantity: 0.5, unit: 'cup', aisle: 'Pantry & Accompaniments' },
+      { name: 'Ripe tomatoes', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Red onions', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Fresh heavy cream', quantity: 0.25, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Green cardamom pods', quantity: 4, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Cornstarch / maida', quantity: 2, unit: 'tbsp', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Ghee', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Shape & fry golden koftas',
+        instruction:
+          'Knead grated paneer, dry mashed potato, cornstarch, cardamom, and salt smooth. Shape oval koftas and shallow-fry or air-fry until evenly golden.',
+        durationMinutes: 14,
+      },
+      {
+        title: 'Blend silky shahi gravy',
+        instruction:
+          'Simmer onion, tomatoes, cashews, ginger, and whole cardamom soft; blend fine, strain, finish with butter, Kashmiri chili, kasuri methi, and cream. Ladle over koftas to serve.',
+        durationMinutes: 18,
+      },
+    ],
+  },
+  {
+    id: 'dum-aloo-kashmiri',
+    title: 'Kashmiri Dum Aloo',
+    nativeName: 'Kashmiri Dum Olav',
+    tradition: 'North Indian',
+    region: 'Kashmir & Himachal',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 30,
+    soakHours: 0,
+    proteinGrams: 7,
+    summary:
+      'Ruby-hued baby potatoes simmered in fragrant yogurt gravy seasoned with Kashmiri red chili, fennel powder, dry ginger, and mustard oil.',
+    heritageNote:
+      'Traditionally prepared without onion or garlic—whole Kashmiri chilies provide vibrant scarlet color with surprisingly mellow, fruity warmth.',
+    accentHue: 'amber',
+    pairings: ['Steamed basmati rice', 'Tandoori roti'],
+    ingredients: [
+      { name: 'Baby potatoes', quantity: 500, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Thick plain yogurt (curd)', quantity: 1, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Kashmiri red chili powder', quantity: 2, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Fennel powder (saunf)', quantity: 1.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Dry ginger powder (sukku)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Black cardamom pods', quantity: 2, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Asafoetida (hing)', quantity: 0.25, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Mustard oil', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Fry pierced baby potatoes',
+        instruction:
+          'Boil baby potatoes until 80% done, peel, prick deeply with a toothpick, and fry golden in hot mustard oil.',
+        durationMinutes: 12,
+      },
+      {
+        title: 'Dum-simmer in spiced yogurt',
+        instruction:
+          'Whisk yogurt with fennel, dry ginger, and Kashmiri chili. Stir off-flame into tempered mustard oil with hing and cardamom, return potatoes, cover tightly, and simmer gently until ruby oil surfaces.',
+        durationMinutes: 18,
+      },
+    ],
+  },
+  {
+    id: 'kadhi-pakora',
+    title: 'Punjabi Kadhi Pakora & Rice',
+    nativeName: 'Kadhi Chawal',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['lunch'],
+    isCurry: true,
+    dietaryStyle: 'Traditional Veg',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 35,
+    soakHours: 0,
+    proteinGrams: 11,
+    summary:
+      'Tangy golden yogurt-and-besan curry simmered slow with fenugreek and curry leaves, loaded with fluffy onion-spinach fritters.',
+    heritageNote:
+      'Using day-old slightly sour curd creates the classic mouthwatering tang that cuts beautifully through warm basmati rice.',
+    accentHue: 'amber',
+    pairings: ['Steamed basmati rice', 'Crisp papad'],
+    ingredients: [
+      { name: 'Thick plain yogurt (curd)', quantity: 2, unit: 'cups', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Chickpea flour (besan)', quantity: 1.25, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Red onions', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Fenugreek seeds (methi)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Mustard seeds', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Curry leaves', quantity: 2, unit: 'sprigs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Dried red chilies', quantity: 3, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Basmati rice', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Ghee', quantity: 2, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Slow-simmer tangy kadhi',
+        instruction:
+          'Whisk curd, 0.5 cup besan, turmeric, salt, and 4 cups water smooth. Temper fenugreek, mustard, and curry leaves in ghee, pour mixture in, and simmer steadily on low heat 25 minutes.',
+        durationMinutes: 25,
+      },
+      {
+        title: 'Drop crisp pakoras & chili tadka',
+        instruction:
+          'Fry light onion-besan fritters golden, soak gently in the warm kadhi 5 minutes, and crown with sizzling red chili ghee tadka.',
+        durationMinutes: 10,
+      },
+    ],
+  },
+  {
+    id: 'aloo-gobi',
+    title: 'Homestyle Aloo Gobi Masala',
+    nativeName: 'Gobhi Aloo',
+    tradition: 'North Indian',
+    region: 'Punjab & Haryana',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'Light & Satvik',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 25,
+    soakHours: 0,
+    proteinGrams: 5,
+    summary:
+      'Golden roasted cauliflower florets and tender potatoes tumbled in cumin, turmeric, ginger juliennes, coriander, and bright tomato masala.',
+    heritageNote:
+      'Seared lightly dry before braising in its own steam keeps every cauliflower floret firm and nutty instead of soft.',
+    accentHue: 'amber',
+    pairings: ['Whole wheat phulka', 'Yellow dal tadka', 'Plain yogurt'],
+    ingredients: [
+      { name: 'Cauliflower florets', quantity: 500, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Potatoes (medium)', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Red onions', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ginger', quantity: 1, unit: 'inch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Cumin seeds (jeera)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Coriander powder', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Dry mango powder (amchur)', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Neutral cooking oil', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Sear florets golden',
+        instruction:
+          'Sauté dry cauliflower florets and potato cubes in warm oil with a pinch of turmeric until lightly browned at the edges.',
+        durationMinutes: 8,
+      },
+      {
+        title: 'Braise with ginger & tomatoes',
+        instruction:
+          'Add cumin, onions, ginger juliennes, chopped tomatoes, coriander powder, chili, and salt. Cover tightly on low flame until fork-tender; finish with amchur and fresh coriander.',
+        durationMinutes: 16,
+      },
+    ],
+  },
+  {
+    id: 'bhindi-masala',
+    title: 'Bhindi Do Pyaza',
+    nativeName: 'Bhindi Masala',
+    tradition: 'North Indian',
+    region: 'Uttar Pradesh & Awadh',
+    mealTypes: ['dinner'],
+    isCurry: true,
+    dietaryStyle: 'Light & Satvik',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 20,
+    soakHours: 0,
+    proteinGrams: 4,
+    summary:
+      'Crisp tender okra tossed twice with sweet onion petals, tangy tomatoes, carom seeds, roasted cumin, and dry mango powder.',
+    heritageNote:
+      'Wiping washed okra bone-dry with a cotton towel before slicing guarantees zero stickiness and bright green caramelized bites.',
+    accentHue: 'emerald',
+    pairings: ['Whole wheat chapati', 'Dal tadka'],
+    ingredients: [
+      { name: 'Fresh okra (bhindi)', quantity: 500, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Red onions', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Carom seeds (ajwain)', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Coriander powder', quantity: 1.5, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Dry mango powder (amchur)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Mustard oil', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Blister crisp okra',
+        instruction:
+          'Dry-wipe whole okra, trim, slice into 1-inch lengths, and sauté briskly in mustard oil with a pinch of turmeric until glossy and tender-crisp.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Toss with double onions',
+        instruction:
+          'Temper ajwain, caramelize half the onions finely diced with tomatoes and spices, then fold okra and crunchy onion petals together over brisk heat with amchur.',
+        durationMinutes: 10,
+      },
+    ],
+  },
+  {
+    id: 'navratan-korma',
+    title: 'Navratan Korma & Pulao',
+    nativeName: 'Awadhi Navratan Korma',
+    tradition: 'North Indian',
+    region: 'Uttar Pradesh & Awadh',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 30,
+    soakHours: 0,
+    proteinGrams: 11,
+    summary:
+      'Royal mild white-gold curry of nine jewels—seasonal vegetables, paneer, peas, cashews, and golden raisins simmered in fragrant cardamom cream.',
+    heritageNote:
+      'A classic celebratory dish from Lucknow and Awadhi kitchens where gentle floral aromatics outshine heavy heat.',
+    accentHue: 'forest',
+    pairings: ['Peas pulao', 'Roomali roti / naan'],
+    ingredients: [
+      { name: 'Paneer (cottage cheese)', quantity: 150, unit: 'g', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Carrots', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green beans', quantity: 100, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green peas', quantity: 0.5, unit: 'cup', aisle: 'Fresh Produce & Greens' },
+      { name: 'Cauliflower florets', quantity: 150, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Cashew nuts (whole)', quantity: 0.33, unit: 'cup', aisle: 'Pantry & Accompaniments' },
+      { name: 'Fresh heavy cream', quantity: 0.25, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Green cardamom pods', quantity: 4, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Basmati rice', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Ghee', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Blend silky white korma paste',
+        instruction:
+          'Boil soaked cashews, sliced white onion, cardamom, and ginger gently, then puree silky smooth.',
+        durationMinutes: 12,
+      },
+      {
+        title: 'Simmer nine jewels softly',
+        instruction:
+          'Cook diced vegetables until tender-crisp, fold gently into the simmered cashew-cream sauce with golden seared paneer, and serve warm over fragrant basmati pulao.',
+        durationMinutes: 16,
+      },
+    ],
+  },
+  {
+    id: 'dal-baati-churma',
+    title: 'Rajasthani Dal Baati Churma',
+    nativeName: 'Panchmel Dal & Baati',
+    tradition: 'West Indian',
+    region: 'Rajasthan & Gujarat',
+    mealTypes: ['lunch'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 25,
+    cookMinutes: 40,
+    soakHours: 0,
+    proteinGrams: 14,
+    summary:
+      'Crisp oven-baked ghee wheat spheres dipped into smoky five-lentil panchmel dal alongside warm cardamom-jaggery churma.',
+    heritageNote:
+      'A proud desert-kingdom feast built from shelf-stable whole lentils, coarse wheat, and rich cultured ghee.',
+    accentHue: 'amber',
+    pairings: ['Garlic red chili chutney', 'Raw onion & lemon'],
+    ingredients: [
+      { name: 'Whole wheat flour (atta)', quantity: 2.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Semolina (sooji / rava)', quantity: 0.5, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Chana dal', quantity: 0.25, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Toor dal (split pigeon peas)', quantity: 0.25, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Yellow moong dal', quantity: 0.25, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Whole skinned urad dal', quantity: 0.25, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Ghee', quantity: 6, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Jaggery (grated)', quantity: 4, unit: 'tbsp', aisle: 'Pantry & Accompaniments' },
+      { name: 'Cloves & cardamom', quantity: 4, unit: 'pcs', aisle: 'Spices & Tempering' },
+    ],
+    steps: [
+      {
+        title: 'Bake golden baatis',
+        instruction:
+          'Combine coarse atta, semolina, ajwain, ghee, and salt into firm dough balls; bake at 375°F turning once until cracked and golden brown, then dunk briefly in warm ghee.',
+        durationMinutes: 30,
+      },
+      {
+        title: 'Simmer panchmel dal & crumble churma',
+        instruction:
+          'Pressure cook mixed dals with turmeric and temper with cumin, hing, cloves, garlic, and red chili. Crumble 2 baked baatis fine with warm ghee, jaggery, and crushed cardamom.',
+        durationMinutes: 20,
+      },
+    ],
+  },
+  {
+    id: 'pav-bhaji',
+    title: 'Mumbai Butter Pav Bhaji',
+    nativeName: 'Pav Bhaji Masala',
+    tradition: 'West Indian',
+    region: 'Maharashtra & Goa',
+    mealTypes: ['dinner'],
+    isCurry: true,
+    dietaryStyle: 'Traditional Veg',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 20,
+    cookMinutes: 30,
+    soakHours: 0,
+    proteinGrams: 9,
+    summary:
+      'Velvety spiced mash of cauliflower, potatoes, peas, peppers, and beetroot enriched with butter and served beside griddled toasted pav rolls.',
+    heritageNote:
+      'Born as midnight street nourishment for Mumbai textile mill workers, now a joyful family dinner favorite across every Indian city.',
+    accentHue: 'amber',
+    pairings: ['Toasted butter pav', 'Diced raw onion & lime'],
+    ingredients: [
+      { name: 'Potatoes (medium)', quantity: 4, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Cauliflower florets', quantity: 250, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green peas', quantity: 0.75, unit: 'cup', aisle: 'Fresh Produce & Greens' },
+      { name: 'Bell peppers (capsicum)', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 4, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Red onions', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Pav bhaji masala', quantity: 2.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Unsalted white butter / ghee', quantity: 5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Soft pav bread rolls', quantity: 8, unit: 'pcs', aisle: 'Pantry & Accompaniments' },
+      { name: 'Lemons', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+    ],
+    steps: [
+      {
+        title: 'Boil & mash bhaji vegetables',
+        instruction:
+          'Pressure cook potatoes, cauliflower, peas, and a small piece of beetroot for natural ruby color until very soft; mash smooth with a potato masher.',
+        durationMinutes: 16,
+      },
+      {
+        title: 'Sear bhaji with butter & pav',
+        instruction:
+          'Cook diced onions, capsicum, tomatoes, ginger-garlic, and pav bhaji masala generously in butter. Fold mashed vegetables in, simmer glossy, and toast split pav rolls on the buttered tawa.',
+        durationMinutes: 16,
+      },
+    ],
+  },
+  {
+    id: 'bengali-cholar-dal',
+    title: 'Bengali Cholar Dal & Peas Pulao',
+    nativeName: 'Narkel Diye Cholar Dal',
+    tradition: 'East Indian',
+    region: 'Bengal & East',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'High Protein',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 30,
+    soakHours: 1,
+    proteinGrams: 14,
+    summary:
+      'Sweet-savory golden Bengal gram dal studded with crisp fried coconut chips, golden raisins, whole garam masala, and aromatic ghee.',
+    heritageNote:
+      'Served on celebratory mornings and Sunday feasts across Bengal, delicate warmth from cinnamon, clove, and bay balances toasted coconut crunch.',
+    accentHue: 'amber',
+    pairings: ['Bengali luchi', 'Peas pulao', 'Begun bhaja'],
+    prepAlert: 'Soak chana dal 1 hr in warm water so the lentils cook plump yet whole.',
+    ingredients: [
+      { name: 'Chana dal', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Fresh grated coconut', quantity: 0.5, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Golden raisins', quantity: 2, unit: 'tbsp', aisle: 'Pantry & Accompaniments' },
+      { name: 'Ginger', quantity: 1, unit: 'inch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Bay leaves', quantity: 2, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Green cardamom pods', quantity: 3, unit: 'pcs', aisle: 'Spices & Tempering' },
+      { name: 'Cumin seeds (jeera)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Ghee', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Sugar / jaggery', quantity: 1, unit: 'tbsp', aisle: 'Pantry & Accompaniments' },
+    ],
+    steps: [
+      {
+        title: 'Cook chana dal tender yet intact',
+        instruction:
+          'Boil soaked chana dal with turmeric, bay leaf, and salt until soft inside without losing shape.',
+        durationMinutes: 20,
+      },
+      {
+        title: 'Temper coconut chips & whole spices',
+        instruction:
+          'Fry diced coconut golden in ghee and drain. In the same ghee crackle cardamom, cinnamon, cloves, cumin, grated ginger, and raisins; fold in dal, sweeten lightly, and crown with coconut chips.',
+        durationMinutes: 10,
+      },
+    ],
+  },
+
+  // ---- ADDITIONAL CLASSIC SOUTH INDIAN CURRIES & SPECIALS ----
+  {
+    id: 'hyderabadi-veg-biryani',
+    title: 'Hyderabadi Dum Biryani & Mirchi Salan',
+    nativeName: 'Subz Kachchi Dum Biryani',
+    tradition: 'South Indian',
+    region: 'Andhra & Telangana',
+    mealTypes: ['lunch', 'dinner'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 2,
+    baseServings: 4,
+    prepMinutes: 30,
+    cookMinutes: 40,
+    soakHours: 0.5,
+    proteinGrams: 11,
+    summary:
+      'Saffron-layered aged basmati rice steam-sealed over yogurt-marinated vegetables, crisp fried onions, mint, and nutty sesame-peanut Mirchi ka Salan curry.',
+    heritageNote:
+      'Slow dum steaming traps saffron milk, mint, and rose water aroma inside every slender grain, anchored by tangy peanut-sesame chili salan.',
+    accentHue: 'forest',
+    pairings: ['Mirchi ka Salan', 'Burhani garlic raita'],
+    prepAlert: 'Soak aged basmati rice 30 min in cool water for long delicate grains.',
+    ingredients: [
+      { name: 'Basmati rice', quantity: 2, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Paneer (cottage cheese)', quantity: 200, unit: 'g', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Carrots', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green beans', quantity: 100, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Thick plain yogurt (curd)', quantity: 0.75, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Red onions', quantity: 3, unit: 'pcs', aisle: 'Fresh Produce & Greens', prepNote: 'Thinly sliced crisp' },
+      { name: 'Fresh mint leaves', quantity: 1, unit: 'bunch', aisle: 'Fresh Produce & Greens' },
+      { name: 'Roasted peanuts', quantity: 0.25, unit: 'cup', aisle: 'Pantry & Accompaniments' },
+      { name: 'White sesame seeds', quantity: 2, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Ghee', quantity: 3, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+    ],
+    steps: [
+      {
+        title: 'Marinate & layer dum pot',
+        instruction:
+          'Toss diced vegetables and paneer with spiced yogurt, half the fried onions, mint, coriander, and biryani masala. Par-boil basmati rice to 70% with whole spices, layer on top with saffron milk and ghee.',
+        durationMinutes: 20,
+      },
+      {
+        title: 'Steam sealed & blend salan',
+        instruction:
+          'Seal pot tight on minimal heat 22 minutes. Meanwhile simmer roasted peanut, sesame, dry coconut, and tamarind paste into velvety Mirchi ka Salan curry.',
+        durationMinutes: 22,
+      },
+    ],
+  },
+  {
+    id: 'kerala-malabar-parotta-kurma',
+    title: 'Malabar Parotta & Veg Kurma',
+    nativeName: 'Malabar Parotta & Kurma',
+    tradition: 'South Indian',
+    region: 'Kerala',
+    mealTypes: ['dinner'],
+    isCurry: true,
+    dietaryStyle: 'Festive',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 25,
+    cookMinutes: 25,
+    soakHours: 0,
+    proteinGrams: 8,
+    summary:
+      'Flaky coiled Malabar flatbreads paired with silky South Indian hotel-style kurma fragrant with roasted cashews, coconut, fennel, and poppy seeds.',
+    heritageNote:
+      'Unlike mild white ishtu, Kerala kurma brings vibrant turmeric warmth and fragrant roasted fennel-cinnamon richness.',
+    accentHue: 'forest',
+    pairings: ['Lime-onion salad', 'Crisp pappadam'],
+    ingredients: [
+      { name: 'Carrots', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Potatoes (medium)', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Green peas', quantity: 0.75, unit: 'cup', aisle: 'Fresh Produce & Greens' },
+      { name: 'Fresh grated coconut', quantity: 1, unit: 'cup', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Cashew nuts (whole)', quantity: 0.2, unit: 'cup', aisle: 'Pantry & Accompaniments' },
+      { name: 'Fennel seeds (saunf)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Cinnamon stick', quantity: 1, unit: 'inch', aisle: 'Spices & Tempering' },
+      { name: 'Red onions', quantity: 1, unit: 'pc', aisle: 'Fresh Produce & Greens' },
+      { name: 'All-purpose flour (maida)', quantity: 2, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+    ],
+    steps: [
+      {
+        title: 'Blend fennel-coconut kurma paste',
+        instruction:
+          'Grind fresh coconut, soaked cashews, fennel seeds, green chilies, and a touch of roasted chana dal silky smooth.',
+        durationMinutes: 6,
+      },
+      {
+        title: 'Simmer kurma & flaky parottas',
+        instruction:
+          'Sauté whole spices, onions, tomatoes, and mixed veggies until tender. Stir in coconut-cashew paste and simmer creamy; serve beside hot layered pan-griddled parottas.',
+        durationMinutes: 20,
+      },
+    ],
+  },
+  {
+    id: 'chettinad-kara-kuzhambu',
+    title: 'Chettinad Kara Kuzhambu',
+    nativeName: 'Vatha / Kara Kuzhambu',
+    tradition: 'South Indian',
+    region: 'Tamil Nadu',
+    mealTypes: ['lunch'],
+    isCurry: true,
+    dietaryStyle: 'Traditional Veg',
+    spiceLevel: 3,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 25,
+    soakHours: 0,
+    proteinGrams: 5,
+    summary:
+      'Intense tangy-spicy Tamil tamarind curry simmered with whole pearl onions, garlic cloves, fenugreek, and fragrant gingelly sesame oil.',
+    heritageNote:
+      'Known across Karaikudi kitchens for lasting three days and tasting deeper every morning—best poured over steaming white rice and drizzled with ghee.',
+    accentHue: 'slate',
+    pairings: ['Steamed ponni rice', 'Crispy appalam', 'Cabbage poriyal'],
+    ingredients: [
+      { name: 'Sambar onions (shallots)', quantity: 250, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Garlic cloves', quantity: 12, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Ripe tomatoes', quantity: 2, unit: 'pcs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Tamarind pulp', quantity: 3, unit: 'tbsp', aisle: 'Pantry & Accompaniments' },
+      { name: 'Sambar powder', quantity: 2.5, unit: 'tbsp', aisle: 'Spices & Tempering' },
+      { name: 'Fenugreek seeds (methi)', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Gingelly (sesame) oil', quantity: 4, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Jaggery (grated)', quantity: 1, unit: 'tsp', aisle: 'Pantry & Accompaniments' },
+      { name: 'Ponni raw rice', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+    ],
+    steps: [
+      {
+        title: 'Caramelize shallots & garlic',
+        instruction:
+          'Pop mustard, fenugreek, and curry leaves in generous sesame oil. Slowly sauté whole shallots and garlic cloves until golden and sweet.',
+        durationMinutes: 10,
+      },
+      {
+        title: 'Reduce glossy tamarind kuzhambu',
+        instruction:
+          'Add tomatoes, sambar powder, salt, and diluted tamarind water; simmer uncovered until thick, glossy, and glistening red oil rings the top. Balance with a whisper of jaggery.',
+        durationMinutes: 16,
+      },
+    ],
+  },
+  {
+    id: 'kerala-erissery-curry',
+    title: 'Kerala Pumpkin Erissery',
+    nativeName: 'Mathanga Erissery',
+    tradition: 'South Indian',
+    region: 'Kerala',
+    mealTypes: ['lunch'],
+    isCurry: true,
+    dietaryStyle: 'Traditional Veg',
+    spiceLevel: 1,
+    baseServings: 4,
+    prepMinutes: 15,
+    cookMinutes: 25,
+    soakHours: 4,
+    proteinGrams: 10,
+    summary:
+      'Sweet red pumpkin and earthy cowpeas gently stewed in coconut-cumin paste and crowned with golden toasted coconut-curry leaf tempering.',
+    heritageNote:
+      'An unmistakable Onam Sadya staple—nutty golden fried coconut scattered over the surface delivers contrast to velvety sweet pumpkin.',
+    accentHue: 'emerald',
+    pairings: ['Red matta rice', 'Mango pickle', 'Pappadam'],
+    prepAlert: 'Soak red cowpeas (vanpayar) 4 hrs before boiling.',
+    ingredients: [
+      { name: 'Red pumpkin (kaddu)', quantity: 400, unit: 'g', aisle: 'Fresh Produce & Greens' },
+      { name: 'Red cowpeas (vanpayar)', quantity: 0.75, unit: 'cup', aisle: 'Lentils, Rice & Flours' },
+      { name: 'Fresh grated coconut', quantity: 1.25, unit: 'cups', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Cumin seeds (jeera)', quantity: 1, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Whole black peppercorns', quantity: 0.75, unit: 'tsp', aisle: 'Spices & Tempering' },
+      { name: 'Cold-pressed coconut oil', quantity: 2.5, unit: 'tbsp', aisle: 'Coconut, Dairy & Fats' },
+      { name: 'Curry leaves', quantity: 2, unit: 'sprigs', aisle: 'Fresh Produce & Greens' },
+      { name: 'Kerala red matta rice', quantity: 1.5, unit: 'cups', aisle: 'Lentils, Rice & Flours' },
+    ],
+    steps: [
+      {
+        title: 'Cook cowpeas & pumpkin soft',
+        instruction:
+          'Boil soaked cowpeas until tender. Add cubed red pumpkin, turmeric, crushed pepper, and salt; simmer until pumpkin mashes lightly.',
+        durationMinutes: 18,
+      },
+      {
+        title: 'Fold coconut & toasted garnish',
+        instruction:
+          'Stir in coarse coconut-cumin mash gently. In a separate pan toast reserved grated coconut, mustard seeds, red chili, and curry leaves until deep mahogany gold, then scatter across the top.',
+        durationMinutes: 8,
+      },
+    ],
+  },
+];

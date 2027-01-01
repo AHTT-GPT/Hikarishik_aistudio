@@ -1,0 +1,289 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core primitive helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isOwner(userId) && request.auth.token.email_verified == true;
+    }
+
+    function isValidRegion(region) {
+      return region in [
+        'All Regions',
+        'South India',
+        'North India',
+        'Tamil Nadu',
+        'Kerala',
+        'Karnataka',
+        'Andhra & Telangana',
+        'Punjab & Haryana',
+        'Rajasthan & Gujarat',
+        'Maharashtra & Goa',
+        'Bengal & East',
+        'Uttar Pradesh & Awadh',
+        'Kashmir & Himachal'
+      ];
+    }
+
+    function isValidDietaryStyle(style) {
+      return style in [
+        'Traditional Veg',
+        'High Protein',
+        'Light & Satvik',
+        'Festive'
+      ];
+    }
+
+    function isValidStringList(list, maxLen) {
+      return list is list
+        && list.size() <= maxLen
+        && (list.size() == 0 || (list[0] is string && list[0].size() <= 160));
+    }
+
+    function isValidMealPlan(data, userId, planId) {
+      return data.id is string
+        && data.id == planId
+        && data.id.size() >= 1
+        && data.id.size() <= 128
+        && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.name is string
+        && data.name.size() >= 1
+        && data.name.size() <= 80
+        && data.regionFocus is string
+        && isValidRegion(data.regionFocus)
+        && data.dietaryStyle is string
+        && isValidDietaryStyle(data.dietaryStyle)
+        && data.servings is int
+        && data.servings >= 1
+        && data.servings <= 12
+        && data.notes is string
+        && data.notes.size() <= 500
+        && data.slots is map
+        && data.slots.size() <= 21
+        && data.isFavorite is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidGroceryState(data, userId, planId) {
+      return data.planId is string
+        && data.planId == planId
+        && data.planId.size() >= 1
+        && data.planId.size() <= 128
+        && data.planId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && isValidStringList(data.checkedItems, 150)
+        && isValidStringList(data.customItems, 30)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFavoriteRecipe(data, userId, recipeId) {
+      return data.recipeId is string
+        && data.recipeId == recipeId
+        && data.recipeId.size() >= 1
+        && data.recipeId.size() <= 128
+        && data.recipeId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.note is string
+        && data.note.size() <= 200
+        && data.createdAt is timestamp;
+    }
+
+    function isValidUserPreferences(data, userId) {
+      return data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId == request.auth.uid
+        && data.ownerId.size() <= 128
+        && data.ownerId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.defaultServings is int
+        && data.defaultServings >= 1
+        && data.defaultServings <= 12
+        && data.activePlanId is string
+        && data.activePlanId.size() <= 128
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId}/mealPlans/{planId} {
+      allow get: if isValidId(userId) && isValidId(planId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(planId)
+        && incoming().keys().hasAll([
+          'id', 'ownerId', 'name', 'regionFocus', 'dietaryStyle',
+          'servings', 'notes', 'slots', 'isFavorite', 'createdAt', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'id', 'ownerId', 'name', 'regionFocus', 'dietaryStyle',
+          'servings', 'notes', 'slots', 'isFavorite', 'createdAt', 'updatedAt'
+        ])
+        && isValidMealPlan(incoming(), userId, planId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(planId)
+        && isValidMealPlan(incoming(), userId, planId)
+        && incoming().id == existing().id
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name', 'regionFocus', 'dietaryStyle', 'servings',
+            'notes', 'slots', 'isFavorite', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'isFavorite', 'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(planId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/groceryStates/{planId} {
+      allow get: if isValidId(userId) && isValidId(planId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(planId)
+        && incoming().keys().hasAll([
+          'planId', 'ownerId', 'checkedItems', 'customItems', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'planId', 'ownerId', 'checkedItems', 'customItems', 'updatedAt'
+        ])
+        && isValidGroceryState(incoming(), userId, planId)
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/users/$(userId)/mealPlans/$(planId))
+        && get(/databases/$(database)/documents/users/$(userId)/mealPlans/$(planId)).data.ownerId == request.auth.uid;
+
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(planId)
+        && isValidGroceryState(incoming(), userId, planId)
+        && incoming().planId == existing().planId
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'checkedItems', 'updatedAt'
+          ]) ||
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'checkedItems', 'customItems', 'updatedAt'
+          ])
+        )
+        && exists(/databases/$(database)/documents/users/$(userId)/mealPlans/$(planId))
+        && get(/databases/$(database)/documents/users/$(userId)/mealPlans/$(planId)).data.ownerId == request.auth.uid;
+
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(planId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/favoriteRecipes/{recipeId} {
+      allow get: if isValidId(userId) && isValidId(recipeId) && isOwner(userId);
+      allow list: if isOwner(userId) && resource.data.ownerId == request.auth.uid;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(recipeId)
+        && incoming().keys().hasAll([
+          'recipeId', 'ownerId', 'note', 'createdAt'
+        ])
+        && incoming().keys().hasOnly([
+          'recipeId', 'ownerId', 'note', 'createdAt'
+        ])
+        && isValidFavoriteRecipe(incoming(), userId, recipeId)
+        && incoming().createdAt == request.time;
+
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(recipeId)
+        && isValidFavoriteRecipe(incoming(), userId, recipeId)
+        && incoming().recipeId == existing().recipeId
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().diff(existing()).affectedKeys().hasOnly(['note']);
+
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(recipeId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/preferences/{prefId} {
+      allow get: if isValidId(userId) && prefId == 'profile' && isOwner(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && prefId == 'profile'
+        && incoming().keys().hasAll([
+          'ownerId', 'defaultServings', 'activePlanId', 'updatedAt'
+        ])
+        && incoming().keys().hasOnly([
+          'ownerId', 'defaultServings', 'activePlanId', 'updatedAt'
+        ])
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && prefId == 'profile'
+        && isValidUserPreferences(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'defaultServings', 'activePlanId', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+  }
+}
